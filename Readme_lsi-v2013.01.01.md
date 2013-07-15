@@ -16,33 +16,17 @@ and allow an operating system to be loaded.
 
 # Environment
 
-It is assumed that a Linux host is used to build.
-
-## Tools
-
-Linaro, Mentor Graphics, or Custom tools can be used.
+It is assumed that a Linux host is used to build and that tools are
+avilable to target PowerPC 476 and ARM A15 targets.
 
 ## Environment
 
-```text
-setenv ad_value 0x61
-setenv baudrate 115200
-setenv bootargs root=/dev/nfs rw mem=1024M console=ttyAMA0 ip=dhcp
-setenv bootcmd dhcp ; bootm
-setenv bootdelay 5
-setenv bootm_high 0x20000000
-setenv bootm_low 0x10000000
-setenv ethact LSI_FEMAC
-setenv ethaddr <board's MAC address>
-setenv fdt_high 0xffffffff
-setenv loadaddr 4000000
-```
+The cross compilation tools, mentioned above, should be in the PATH
+and CROSS_COMPILE should contain the proper prefix.
 
 ## Building
 
-Add the tool binary directory to PATH and set CROSS_COMPILE to the tool prefix.
-
-Also set ARCH to either arm or powerpc.
+Set ARCH to either arm or powerpc.
 
 ```text
 make <board type>_config
@@ -57,7 +41,30 @@ spl/u-boot-spl.bin is the SPL.
 
 ## Modifying
 
+To modify the boot loader, clone the LSI U-Boot repository
+(https://github.com/lsigithub/lsi_axxia_yocto_public.git) and change
+as desired.
+
 ## Booting the System
+
+### U-Boot Environment
+
+Following is an example U-Boot environment that is used by LSI to
+verify U-Boot releases.
+
+```text
+setenv ad_value 0x61
+setenv baudrate 115200
+setenv bootargs root=/dev/nfs rw mem=1024M console=ttyAMA0 ip=dhcp
+setenv bootcmd dhcp ; bootm
+setenv bootdelay 5
+setenv bootm_high 0x20000000
+setenv bootm_low 0x10000000
+setenv ethact LSI_FEMAC
+setenv ethaddr <board's MAC address>
+setenv fdt_high 0xffffffff
+setenv loadaddr 4000000
+```
 
 ### 55xx Emulation
 
@@ -82,7 +89,7 @@ spl/u-boot-spl.bin is the SPL.
 3. flash_eraseall /dev/mtd3
 4. nandwrite -p /dev/mtd3 <u-boot.bin>
 
-## New Systems or Systems that Won't Boot
+## Setting up New Systems or Restoring Systems that Won't Boot
 
 ### Using the External Host in External Boot Mode (All)
 
@@ -100,7 +107,7 @@ the external host.
 3. ncpBootMem -a write -r parameters <ASCII parameter file>
 4. ncpBootMem -a write -r prom -o 1048576 <u-boot.bin>
 
-### Using RISCWatch (344x, 342xC, 342xD, and 25xx)
+### Using RISCWatch (344x, 342xC, 342xD)
 
 If it isn't possible to load the RTE, either on an external host or
 using the internal cores, it is possible to use RISCWatch to update
@@ -135,6 +142,82 @@ With the U-Boot binary in memory at $(loadaddr), update U-Boot as follows.
 ```text
 ACP3=> nand erase 180000 200000
 ACP3=> nand write $(loadaddr) 180000 200000
+```
+
+## Switching Between Older and New LSI U-Boot Packages
+
+If a system won't boot, see "Setting up New Systems or Restoring
+Systems that Won't Boot" above.  Otherwise, here are some basics.
+
+Note that this only applies to 3448, 3421, and 2500 systems.  As the
+v2010.03 version of U-Boot was never ported to 5500.
+
+First some basics.  Note that this is how LSI handles things, and may
+be very different if U-boot has been customized.
+
+1. SPI devices (either serial eeprom or serial flash) are only
+   available at the 2nd/3rd stage prompt (lsi-v2010.03) or U-Boot
+   (lsi-v2013.01.01).
+2. nand flash is accessible from the 2nd and 3rd stage (lsi-v2010.03)
+   and U-Boot (lsi-v2013.01.01) prompts and Linux (if you have the
+   mtd-utils in the Linux root file system).
+3. The 2nd stage (lsi-v2010.03) or SPL (lsi-v2013.01.01) binary must
+   be in serial eeprom or serial flash from offset 0, 127 Kb (0x1fc00
+   bytes).
+4. The 3rd stage (lsi-v2010.03) or U-Boot (lsi-v2013.01.01) is in nand
+   flash at 0x180000 for 0x200000 bytes.
+
+### From LSI U-Boot Packages based on lsi-v2010.03 to lsi-v2013.01.01
+
+In this case, u-boot-spl.bin is the SPL build and u-boot.bin is U-Boot.
+
+From the 2nd or 3rd stage prompt.
+
+```text
+<put u-boot-spl.bin in system memory at $(loadaddr)>
+setenv autoload no ; dhcp ; tftp $(loadaddr) boot-$(hostname)
+ssp w 0 $(loadaddr) 0 1fc00
+<put the binary parameter file in system memory at $(loadaddr)>
+ssp w 0 $(loadaddr) 1fc00 400
+<put u-boot.bin in system memory at $(loadaddr)>
+nand erase 180000 200000
+nand write $(loadaddr) 180000 200000
+```
+
+The last two commands could be executed at the Linux prompt as well.
+After everything except the last three lines above, boot Linux and do
+the following.
+
+```text
+flash_eraseall /dev/mtd3
+nandwrite -p /dev/mtd3 <full path to u-boot.bin>
+```
+
+### From LSI U-Boot Packages based on lsi-v2013.01.01 to lsi-v2010.03
+
+In this case, u-boot.bin is the 2nd stage and u-boot.img is the
+mkimage image containing the 3rd stage binary.
+
+From the U-Boot prompt.
+
+```text
+<put u-boot.bin in system memory at $(loadaddr)>
+setenv autoload no ; dhcp ; tftp $(loadaddr) boot-$(hostname)
+ssp w 0 $(loadaddr) 0 1fc00
+<put the binary parameter file in system memory at $(loadaddr)>
+ssp w 0 $(loadaddr) 1fc00 400
+<put u-boot.img in system memory at $(loadaddr)>
+nand erase 180000 200000
+nand write $(loadaddr) 180000 200000
+```
+
+The last two commands could be executed at the Linux prompt as well.
+After everything except the last three lines above, boot Linux and do
+the following.
+
+```text
+flash_eraseall /dev/mtd3
+nandwrite -p /dev/mtd3 <full path to u-boot.img>
 ```
 
 # Glossary
