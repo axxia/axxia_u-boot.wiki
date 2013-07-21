@@ -175,7 +175,6 @@ From the 2nd or 3rd stage prompt.
 
 ```text
 <put u-boot-spl.bin in system memory at $(loadaddr)>
-setenv autoload no ; dhcp ; tftp $(loadaddr) boot-$(hostname)
 ssp w 0 $(loadaddr) 0 1fc00
 <put the binary parameter file in system memory at $(loadaddr)>
 ssp w 0 $(loadaddr) 1fc00 400
@@ -202,7 +201,6 @@ From the U-Boot prompt.
 
 ```text
 <put u-boot.bin in system memory at $(loadaddr)>
-setenv autoload no ; dhcp ; tftp $(loadaddr) boot-$(hostname)
 ssp w 0 $(loadaddr) 0 1fc00
 <put the binary parameter file in system memory at $(loadaddr)>
 ssp w 0 $(loadaddr) 1fc00 400
