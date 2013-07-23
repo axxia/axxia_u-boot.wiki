@@ -43,7 +43,34 @@ spl/u-boot-spl.bin is the SPL.
 
 To modify the boot loader, clone the LSI U-Boot repository
 (https://github.com/lsigithub/lsi_axxia_yocto_public.git) and change
-as desired.
+as desired.  For example,
+
+```text
+$ git clone https://github.com/lsigithub/lsi_axxia_uboot_public.git
+$ cd lsi_axxia_uboot_public
+$ git checkout --track -b lsi-v2013.01.01 origin/lsi-v2013.01.01
+```
+
+To list the available tags,
+
+```text
+$ git tag | grep lsi
+```
+
+To create a branch based on a tag, do the following.
+
+```text
+$ git checkout lsi-v2013.01.01
+$ git branch <name of the new branch> <tag name>
+$ git checkout <name of the new branch>
+```
+
+To get newer releases,
+
+```text
+$ git checkout lsi-v2013.01.01
+$ git pull
+```
 
 ## Booting the System
 
