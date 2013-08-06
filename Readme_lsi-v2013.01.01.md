@@ -14,19 +14,64 @@ and allow an operating system to be loaded.
 
 3. Once control is transferred to U-Boot, a prompt is available on uart0.
 
-# Environment
+# Local Builds and Modifications
+
+## Build Environment
 
 It is assumed that a Linux host is used to build and that tools are
-avilable to target PowerPC 476 and ARM A15 targets.
-
-## Environment
+avilable to target either PowerPC 476 or ARM A15.
 
 The cross compilation tools, mentioned above, should be in the PATH
-and CROSS_COMPILE should contain the proper prefix.
+and CROSS_COMPILE should contain the proper prefix.  ARCH should be
+either arm or powerpc as appropriate.
 
-## Building
+## A Clone of the LSI U-Boot Repository
 
-Set ARCH to either arm or powerpc.
+To get a local copy of the LSI U-Boot source tree, do the following.
+
+```text
+$ git clone https://github.com/lsigithub/lsi_axxia_uboot_public.git
+$ cd lsi_axxia_uboot_public
+$ git checkout --track -b lsi-v2013.01.01 origin/lsi-v2013.01.01
+```
+
+When updates or available,
+
+```text
+$ git checkout lsi-v2013.01.01
+$ git pull
+```
+
+### Specific Releases [Optional]
+
+If you want a previously released version of LSI U-Boot, based on a
+commit or a tag, do the following.
+
+#### Determine the Tag Name or Commit Number
+
+To list the available tags,
+
+```text
+$ git tag | grep lsi
+```
+
+To list commits.
+
+```text
+git log
+```
+
+#### Create the Branch
+
+To create a branch based on a tag or commit, do the following.
+
+```text
+$ git checkout lsi-v2013.01.01
+$ git branch <name of the new branch> <tag name OR commit number>
+$ git checkout <name of the new branch>
+```
+
+## Build
 
 ```text
 make <board type>_config
@@ -39,42 +84,9 @@ axxia-342xC, axxia-342xD, or axxia-344x.
 u-boot.bin is U-Boot.
 spl/u-boot-spl.bin is the SPL.
 
-## Modifying
+# Booting the System
 
-To modify the boot loader, clone the LSI U-Boot repository
-(https://github.com/lsigithub/lsi_axxia_yocto_public.git) and change
-as desired.  For example,
-
-```text
-$ git clone https://github.com/lsigithub/lsi_axxia_uboot_public.git
-$ cd lsi_axxia_uboot_public
-$ git checkout --track -b lsi-v2013.01.01 origin/lsi-v2013.01.01
-```
-
-To list the available tags,
-
-```text
-$ git tag | grep lsi
-```
-
-To create a branch based on a tag, do the following.
-
-```text
-$ git checkout lsi-v2013.01.01
-$ git branch <name of the new branch> <tag name>
-$ git checkout <name of the new branch>
-```
-
-To get newer releases,
-
-```text
-$ git checkout lsi-v2013.01.01
-$ git pull
-```
-
-## Booting the System
-
-### U-Boot Environment
+## U-Boot Environment
 
 Following is an example U-Boot environment that is used by LSI to
 verify U-Boot releases.
@@ -93,15 +105,15 @@ setenv fdt_high 0xffffffff
 setenv loadaddr 4000000
 ```
 
-### 55xx Emulation
+## 55xx Emulation
 
-#### From U-Boot (no SPL)
+### From U-Boot (no SPL)
 
 1. Load the images, or reset the images with 'ncpBoardInit -r'.
 2. Update the tftp server with the desired Linux kernel image.
 3. armgo <u-boot.bin>
 
-#### From the bootROM
+### From the bootROM
 
 1. 1. and 2. above.
 2. ncpBootMem -a write -r prom -o 0 <u-boot-spl.bin>
@@ -109,22 +121,22 @@ setenv loadaddr 4000000
 4. ncpBootMem -a write -r prom -o 1048576 <u-boot.bin>
 5. armgo -m ROM -b
 
-### 344x, 342xC, 342xD, and 25xx
+## 344x, 342xC, 342xD, and 25xx
 
 1. ncpBootMem -c 34xx -r stage2 -a write <u-boot-spl.bin>
 2. ncpBootMem -c 34xx -r parameters -a write <ASCII parameter file>
 3. flash_eraseall /dev/mtd3
 4. nandwrite -p /dev/mtd3 <u-boot.bin>
 
-## Setting up New Systems or Restoring Systems that Won't Boot
+# Setting up New Systems or Restoring Systems that Won't Boot
 
-### Using the External Host in External Boot Mode (All)
+## Using the External Host in External Boot Mode (All)
 
-#### 55xx
+### 55xx
 
-#### 344x, 342xC, 342xD, and 25xx
+### 344x, 342xC, 342xD, and 25xx
 
-### Using the External Host to Update Serial Flash (55xx Only)
+## Using the External Host to Update Serial Flash (55xx Only)
 
 If U-Boot is in serial flash, 55xx, the SPL and U-Boot can be
 written to serial flash from the external host.  First load the RTE on
@@ -134,7 +146,7 @@ the external host.
 3. ncpBootMem -a write -r parameters <ASCII parameter file>
 4. ncpBootMem -a write -r prom -o 1048576 <u-boot.bin>
 
-### Using RISCWatch (344x, 342xC, 342xD)
+## Using RISCWatch (344x, 342xC, 342xD)
 
 If it isn't possible to load the RTE, either on an external host or
 using the internal cores, it is possible to use RISCWatch to update
@@ -171,7 +183,7 @@ ACP3=> nand erase 180000 200000
 ACP3=> nand write $(loadaddr) 180000 200000
 ```
 
-## Switching Between Older and New LSI U-Boot Packages
+# Switching Between Older and New LSI U-Boot Packages
 
 If a system won't boot, see "Setting up New Systems or Restoring
 Systems that Won't Boot" above.  Otherwise, here are some basics.
@@ -194,7 +206,7 @@ be very different if U-boot has been customized.
 4. The 3rd stage (lsi-v2010.03) or U-Boot (lsi-v2013.01.01) is in nand
    flash at 0x180000 for 0x200000 bytes.
 
-### From LSI U-Boot Packages based on lsi-v2010.03 to lsi-v2013.01.01
+## From LSI U-Boot Packages based on lsi-v2010.03 to lsi-v2013.01.01
 
 In this case, u-boot-spl.bin is the SPL build and u-boot.bin is U-Boot.
 
@@ -219,7 +231,7 @@ flash_eraseall /dev/mtd3
 nandwrite -p /dev/mtd3 <full path to u-boot.bin>
 ```
 
-### From LSI U-Boot Packages based on lsi-v2013.01.01 to lsi-v2010.03
+## From LSI U-Boot Packages based on lsi-v2013.01.01 to lsi-v2010.03
 
 In this case, u-boot.bin is the 2nd stage and u-boot.img is the
 mkimage image containing the 3rd stage binary.
@@ -244,6 +256,44 @@ the following.
 flash_eraseall /dev/mtd3
 nandwrite -p /dev/mtd3 <full path to u-boot.img>
 ```
+
+# Parameters and the U-Boot Environment
+
+Unless mentioned here, there are no changes to the meaning of U-Boot
+environment variables.  U-Boot documentation is avaible at
+http://www.denx.de/wiki/U-Boot/Documentation.  Not all compile time
+options are enabled, and the list of enabled options varies by target,
+board, and instance.
+
+Some input is required by the SPL to, for example, set the voltage,
+clocks, initialize system memory, etc.  All such input is stored in a
+parameter file.  The parameter file is generated by the ASE.  It is
+stored in serial flash.
+
+In some cases, baud rate for example, there are compile time settings,
+a parameter, and an environment setting.  When that is the case, the
+following sequence and precedence holds.  Until the parameter file is
+available, the compile time setting is used.  Once the parameter file
+is available, the value in it us used.  Finally, if the environment
+contains a setting, that is used.
+
+## Baud Rate
+
+In the header file for each target, CONFIG\_BAUDRATE sets the initial
+baud rate used by the SPL.  If there are errors reading the parameter
+file, they will be sent to the console at this speed.
+
+If the baud rate parameter value is 0x80000000, indicating that there
+should be no change, nothing will change, otherwise, the baud rate
+will be changed to the value indicated.
+
+Since it is possible to start the boot process with U-Boot, skipping
+the SPL, U-Boot will follow the same sequence.  It will begin with
+CONFIG\_BAUDRATE, read the parameter file and switch to it.
+
+Finally, there is the U-Boot environment.  Note that once "baudrate"
+is set, it cannot be deleted.  If "baudrate" is set, U-Boot will use
+that value once the environment is available.
 
 # Glossary
 
