@@ -1,6 +1,6 @@
 # Overview
 
-Based on git@github.com:lsigithub/lsi_axxia_uboot.git.
+Based on git@github.com:lsigithub/lsi_axxia_uboot_public.git.
 
 # Contents
 
