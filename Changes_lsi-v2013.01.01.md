@@ -1,3 +1,7 @@
+# U-Boot 5.8.1.20 Changes
+
+* Increased PHY RX FIFO size to address RX FEMAC CRC/Alignment errors
+
 # U-Boot 5.8.1.19 Changes
 
 * Added U-Boot command support for ULPI PHY read/write
