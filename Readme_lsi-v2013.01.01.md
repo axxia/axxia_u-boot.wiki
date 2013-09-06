@@ -128,6 +128,38 @@ setenv loadaddr 4000000
 3. flash_eraseall /dev/mtd3
 4. nandwrite -p /dev/mtd3 <u-boot.bin>
 
+# Using EIOA (55xx)
+U-Boot can use Ethernet ports in EIOA for network connectivity. Any of the GMAC and XGMAC ports can be used. Following speeds are supported - GMAC: 10M/100M Half/Full, 1G. XGMAC: 10G.
+
+## U-boot Environment
+U-boot environment to setup gmac18 to 1G.
+
+```text
+setenv ethact LSI_EIOA
+setenv eioaport gmac18
+setenv macspeed 1G
+setenv phymedia fiber
+```
+
+## Possible Values
+### eioaport
+```text
+gmac[0-4,16-20,32,33,48,49,64,65,80,81,96,97,112,113].
+xgmac[0,1,16,17,32,33,48,49,64,65,80,81,96,97,112,113].
+rx-gmac, rx-xgmac: All ports are configured with same macspeed and phymedia. The first port that receives 
+                   the packet is used for further communication.
+```
+
+### macspeed
+```text
+10MH, 10MF, 100MH, 100MF, 1G, 10G
+```
+
+### phymedia
+```text
+fiber
+```
+
 # Setting up New Systems or Restoring Systems that Won't Boot
 
 ## Using the External Host in External Boot Mode (All)
@@ -166,7 +198,7 @@ $ cp <u-boot-spl.bin> bringup/bootloader
 $ cp <binary parameter file> bringup/parameters
 $ ./rw -m jtag -t none -a <344x, 342x, or 25xx> <ip address>[:<port>]
 ```
-
+c`
 Then, from the RISCWatch command prompt, enter "exec
 jtag/bringup.cmd".  This should boot the system to the U-Boot prompt.
 
