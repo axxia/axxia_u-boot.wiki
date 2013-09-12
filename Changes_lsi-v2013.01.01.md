@@ -1,5 +1,15 @@
 # Changes in the lsi-v2013.01.01 Branch
 
+## U-Boot 5.8.1.22 Changes
+
+* Update U-Boot SPL with simplified and improved DDR coarse write
+  leveling algorithm.
+* Modify U-Boot SPL to use simple read-only SSP/SPI driver for reading
+  the U-Boot SPL parameter data prior to system memory initialization
+  and having heap and stack support. Subsequent to system memory
+  initialization the full function SSP/SPI driver is enabled and used.
+* Resolve issue with U-Boot SPL not detecting certain SPI FLASH devices.
+
 ## U-Boot 5.8.1.21 Changes
 
 Note that U-Boot 5.8.1.21 has only been tested with LSI Linux
