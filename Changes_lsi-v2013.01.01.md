@@ -1,5 +1,12 @@
 # Changes in the lsi-v2013.01.01 Branch
 
+## U-Boot 5.8.1.23 Changes
+
+Added PCIe enumeration support. See comments in U-Boot SPL parameters
+file for board specific PCIe/SRIO SerDes lane configuration. Note that
+this is an early access engineering drop of this feature. Only minimal
+unit testing has been performed at the time of this release.
+
 ## U-Boot 5.8.1.22 Changes
 
 * Update U-Boot SPL with simplified and improved DDR coarse write
