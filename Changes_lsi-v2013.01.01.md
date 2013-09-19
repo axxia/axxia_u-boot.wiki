@@ -1,5 +1,19 @@
 # Changes in the lsi-v2013.01.01 Branch
 
+## U-Boot 5.8.1.24 Changes
+
+* Added a function, int \_\_weak usb\_phy\_init(void), that can be
+  overridden as needed for board-specific USB PHY initialization.
+* I2C Updates
+  	  * Fixed lockup in i2c driver.
+	  * Properly calculate the prescaler divider for the WAIT\_TIMER
+        making sure the timeout value doesn't overflow the 15-bits.
+	  * Change to i2c_probe function to read one byte instead of
+        zero. The automatic transfer mode of the controller doesn't
+        handle zero-length transfers.
+	  * Make the read/write functions wait for state machine to go
+        idle before returing.
+
 ## U-Boot 5.8.1.23 Changes
 
 Added PCIe enumeration support. See comments in U-Boot SPL parameters
