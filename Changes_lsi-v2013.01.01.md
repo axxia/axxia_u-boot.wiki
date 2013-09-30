@@ -1,5 +1,22 @@
 # Changes in the lsi-v2013.01.01 Branch
 
+## U-Boot 5.8.1.26 Changes
+
+* Disable auto refresh until after DDR PHY training is complete.
+* Disable USB driver work arounds when not required.
+
+## U-Boot 5.8.1.25 Changes
+
+* Updated the parameters API to handle writes correctly.
+* Updated the network driver to avoid indicating the PHY link as up incorrectly.
+* Added work around for BZ 45907.  The bootROM leaves SPI device 0 selected.  The
+  SF layer expects no devices to be selected.  For now, U-Boot will deselect all
+  devices before using the SF layer.
+* Added support for DDR retention.
+* PCIe updates
+  	   * Gen2 software work around.
+	   * PEI1 SERDES config now matches the parameter file setting.
+
 ## U-Boot 5.8.1.24 Changes
 
 * Added a function, int \_\_weak usb\_phy\_init(void), that can be
