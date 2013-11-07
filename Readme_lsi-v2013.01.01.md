@@ -129,9 +129,13 @@ setenv loadaddr 4000000
 4. nandwrite -p /dev/mtd3 <u-boot.bin>
 
 # Using EIOA (55xx)
-U-Boot can use Ethernet ports in EIOA for network connectivity. Any of the GMAC and XGMAC ports can be used. Following speeds are supported - GMAC: 10M/100M Half/Full, 1G. XGMAC: 10G.
+
+U-Boot can use Ethernet ports in EIOA for network connectivity. Any of
+the GMAC and XGMAC ports can be used. Following speeds are supported -
+GMAC: 10M/100M Half/Full, 1G. XGMAC: 10G.
 
 ## U-boot Environment
+
 U-boot environment to setup gmac18 to 1G.
 
 ```text
@@ -143,21 +147,47 @@ setenv phymedia fiber
 
 ## Possible Values
 ### eioaport
+
 ```text
 gmac[0-4,16-20,32,33,48,49,64,65,80,81,96,97,112,113].
 xgmac[0,1,16,17,32,33,48,49,64,65,80,81,96,97,112,113].
-rx-gmac, rx-xgmac: All ports are configured with same macspeed and phymedia. The first port that receives 
-                   the packet is used for further communication.
+
+rx-gmac, rx-xgmac: All ports are configured with same macspeed and phymedia.
+The first port that receives the packet is used for further communication.
 ```
 
 ### macspeed
+
 ```text
 10MH, 10MF, 100MH, 100MF, 1G, 10G
 ```
 
 ### phymedia
+
 ```text
 fiber
+```
+
+# Updating U-Boot
+
+## Using the RTE (external or internal host)
+
+## Using U-Boot
+
+To update the SPL, parameters, and U-Boot using U-Boot, stop at the
+U-Boot prompt and do the following.
+
+```text
+=> sf probe 0
+=> sf erase 0 40000
+<copy the SPL binary into memory at $(loadaddr)>
+=> sf write $(loadaddr) 0 40000
+=> sf erase 40000 10000
+<copy the binary parameter file into memory at $(loadaddr)>
+=> sf write $(loadaddr) 40000 10000
+=> sf erase 100000 200000
+<copy the U-Boot binary into memory at $(loadaddr)>
+=> sf write $(loadaddr) 100000 200000
 ```
 
 # Setting up New Systems or Restoring Systems that Won't Boot

@@ -1,5 +1,53 @@
 # Changes in the lsi-v2013.01.01 Branch
 
+## U-Boot 5.8.1.32 Changes
+
+* Added support for a redundant parameter table.
+
+## U-Boot 5.8.1.31 Changes
+
+* Updated defines for DDR retention.  DDR retention was broken without
+  this change.
+* Enable sev/wfe event signalling across clusters.
+* Implemented ehci\_hcd\_stop().
+* SerDes PHY updates for SRIO host and agent modes.
+
+## U-Boot 5.8.1.30 Changes
+
+* Now uses the version 7 parameter file.
+
+## U-Boot 5.8.1.29 Changes
+
+* Fixed problems with memory testing based on the parameter flags.
+  Bits 31:30 now work as described in the parameter file comments.
+* PCIe Gen1/Gen2 speed change and serdes setup updates.
+
+## U-Boot 5.8.1.28 Changes
+
+* Resolution of BZ 46214.  Leaving the L1/L2 caches enabled while
+  calling the functions to flush L3 doesn't work because updates to
+  L1/L2 get lost.  Instead, disable caching before flushing.
+* Added work around for ARM errata 784420.  Disable branch prediction
+  when disabling the MMU.
+* Fixed tracing of config ring accesses during memory initialization.
+* System Memory Initialization Updates
+  		 * Improved coarse write leveling.
+		 * Enable Auto-ZQ calibration (fixed interval for now).
+
+## U-Boot 5.8.1.27 Changes
+
+* Don't invalidate the data cache after it has been disabled!  This
+  caused memory corruption in some cases.
+* Remove the old SSP driver.  The SSP should be access using the
+  U-Boot driver; serial flash access is available using the mtd
+  driver.
+* Enable software access to cp14 registers and power on ETB ram modules.
+* Update the ncr command to allow access to the virtual nodes
+  supported by the ncr access code.
+* Replace the auto-refresh work around with corrected coarse write leveling.
+* Fix up the VAT addressing when switching the memory map from reset to mission.
+* Updated PCIe Gen2 work around.
+
 ## U-Boot 5.8.1.26 Changes
 
 * Disable auto refresh until after DDR PHY training is complete.
