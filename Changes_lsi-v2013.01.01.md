@@ -1,5 +1,28 @@
 # Changes in the lsi-v2013.01.01 Branch
 
+## U-Boot 5.8.1.36 Changes
+
+* Enable SRIO0/SRIO1 DTS entries based on the SRIO PHY SerDes settings.
+* Handle memory sizes larger than 4G.
+
+## U-Boot 5.8.1.35 Changes
+
+* I2C: Use only manual mode transfers.
+* System Memory Initialization: Update ODT configuration.
+* Added SerDes configuration support for all PCIe/SRIO modes.
+* Fixed a defect in the SPI flash driver that allowed the divisor to
+  be 0 or 1.  The divisor must be 2...254 and even.
+* Updated BIST to set the size correctly.
+
+## U-Boot 5.8.1.34 Changes
+
+* Added support for booting the latest Linux on the emulation platform.
+
+## U-Boot 5.8.1.33 Changes
+
+* Works on the emulation platform.
+* Enable ODT on system memory.
+
 ## U-Boot 5.8.1.32 Changes
 
 * Added support for a redundant parameter table.
