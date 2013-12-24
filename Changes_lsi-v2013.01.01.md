@@ -1,5 +1,16 @@
 # Changes in the lsi-v2013.01.01 Branch
 
+## U-Boot 5.8.1.37 Changes
+
+* Add simulation as a target, axxia-55xx-sim.  Support for simulation
+  is not complete.
+* Support for the Gen2 speed change workaround for PEI0 x1/x1 and PEI1
+  x4/x2/x1.
+* Added support to enable PEI0/PEI1 in the device tree based on PCIe
+  SerDes configuration.
+* Now checks the validity of saved parameters before using them for
+  DDR recovery.
+
 ## U-Boot 5.8.1.36 Changes
 
 * Enable SRIO0/SRIO1 DTS entries based on the SRIO PHY SerDes settings.
