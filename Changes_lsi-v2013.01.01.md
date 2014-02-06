@@ -1,5 +1,17 @@
 # Changes in the lsi-v2013.01.01 Branch
 
+## U-Boot 5.8.1.39 Changes
+
+* Add "mem=1024M" to bootargs in simulation.
+* Specify that debug information use dwarf v3 and not dwarf v4.  ARM's
+  DS-5 debugger doesn't support dwarf v4 until version 5.16.
+  
+## U-Boot 5.8.1.38 Changes
+
+* Update PCIe/SRIO device tree entries based on the SerDes configuration.
+* Check for ECC errors after running mtest.
+* Allow building with the Yocto generated SDK.
+  
 ## U-Boot 5.8.1.37 Changes
 
 * Add simulation as a target, axxia-55xx-sim.  Support for simulation
