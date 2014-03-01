@@ -1,0 +1,30 @@
+# Changes in the lsi-v2010.03 Branch
+
+## U-Boot 4.8.1.85 Changes
+
+* Only intended for use on AXM3500 hardware.  Other targets have not
+  been tested.
+* Initial support for AXM3500 hardware.  At present, NAND and
+  Networking are not supported in the 2nd stage.
+
+## U-Boot 4.8.1.84 Changes
+
+* Added DTS support for PCIe in AXM3500.
+* Added NAND support in AXM3500.
+* There were some reports of excessive overshoot/undershoot on the
+  first DDR3 READ burst after a long write burst on SMEM interface.
+  Based on waveform analysis - suspicion was that in these isolated
+  cases, the ODT on ACP side was getting turned off a little sooner
+  than expected. Keeping ACP ODT "constantly enabled" eliminates this
+  behaviour at the expense of slight increase in power. Choosing
+  highest ODT impedance results in least increase in power.  Uncomment
+  the \#define CONFIG\_SMEM\_ODT\_ENABLE in
+  include/configs/axxia-ppc-stage2.h and re-build u-boot to keep ACP
+  SMEM interface ODT constantly enabled. LSI default software keeps
+  this \#define commented to keep ACP SMEM interface ODT dynamically
+  controlled.
+* Updated EIOA initialization.
+
+## U-Boot 4.8.1.83 Changes
+
+* Added support for 2nd/3rd stage U-boot for AXM3500 emulation.
