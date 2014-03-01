@@ -1,5 +1,16 @@
 # Changes in the lsi-v2013.01.01 Branch
 
+## U-Boot 5.8.1.41 Changes
+
+* Suport for secure boot.
+* I2C: Adjust tLOW and tHIGH to match fast-mode requirements.
+
+## U-Boot 5.8.1.40 Changes
+
+* Cleaned up compiler warnings.
+* Implemented work around for cross-cluster event problems in v1.0 silicon.
+* Replaced invalid copyright headers.
+  
 ## U-Boot 5.8.1.39 Changes
 
 * Add "mem=1024M" to bootargs in simulation.
