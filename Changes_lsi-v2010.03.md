@@ -1,5 +1,19 @@
 # Changes in the lsi-v2010.03 Branch
 
+## U-Boot 4.8.1.87 Changes
+
+* Enabled networking in 3500 2nd stage.
+* Updated to the latest system memory initialization code.
+* Added I2C support to 3500.
+* PCIe serdes configuration updates.
+
+## U-Boot 4.8.1.86 Changes
+
+* Fixed the incorrect version display during boot.
+* Updated device trees.  Compatible no contains "lsi,acp" in addition
+  to "ibm,acpx1-4xx".
+* PCIe gets inbound mapping address from device tree.
+
 ## U-Boot 4.8.1.85 Changes
 
 * Only intended for use on AXM3500 hardware.  Other targets have not
