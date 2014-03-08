@@ -1,5 +1,12 @@
 # Changes in the lsi-v2010.03 Branch
 
+## U-Boot 4.8.1.88 Changes
+
+* Updated BIST to work with 3500,Including ECC.
+* Updated PLL initialization to match the latest parameters.
+* PCIe Updates for link status/speed change.
+* I2C now uses DTS clock-frequency.
+
 ## U-Boot 4.8.1.87 Changes
 
 * Enabled networking in 3500 2nd stage.
