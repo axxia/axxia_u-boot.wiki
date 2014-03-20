@@ -26,7 +26,10 @@ $ git checkout --track -b lsi-v2010.03 origin/lsi-v2010.03
 
 ## Set Up the Environment
 
-Add the tool binary directory to PATH and set CROSS_COMPILE to the tool prefix.
+Add the tool binary directory to PATH and set CROSS\_COMPILE to the
+tool prefix.  If using a tool chain that depends on libgcc.a, SYSROOT
+should be set so that '${CROSS\_COMPILE}gcc --sysroot=${SYSROOT}
+-print-libgcc-file-name' returns the full path to libgcc.a.
 
 Set ARCH to either arm or powerpc.
 

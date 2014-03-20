@@ -1,5 +1,18 @@
 # Changes in the lsi-v2010.03 Branch
 
+## U-Boot 4.8.1.90 Changes
+
+* Updated build to work with the new Yocto tools.
+* Now builds out of git repository; LSI version will be UNKNOWN in that case.
+* PCIe x1 SerDes config keeps PLLB powered down for
+  PEI0x1\_PEI1x1\_PEI2x1 configuration.
+
+## U-Boot 4.8.1.89 Changes
+
+* Now boots on 3400 as well as 3500.
+* Version is now based on the output of 'git describe'.
+* Updated sysmem init recipe.
+
 ## U-Boot 4.8.1.88 Changes
 
 * Updated BIST to work with 3500,Including ECC.
