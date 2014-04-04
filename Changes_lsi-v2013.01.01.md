@@ -1,5 +1,21 @@
 # Changes in the lsi-v2013.01.01 Branch
 
+## U-Boot 5.8.1.43 Changes
+
+* Initial support for AVS.  The volatage offset table is not yet
+  supported.  To change the voltage, add a function, int
+  set\_vrm\_to\_vrun() to set the voltage.  See
+  board/lsi/axxia-arm/voltage.c.
+* Update PCIe driver to only enumerate if PCIe has been configured.
+* Added a new memory test function, mtest, based on mtest86.
+* Updated Makefiles to work with the latest Yocto tools.
+
+## U-Boot 5.8.1.42 Changes
+
+* Updated the generation of version numbers to work when building out
+  of a git clone.  The LSI version will be UNKNOWN in that case.
+* Use the correct offset for the SBB status register during secure boots.
+
 ## U-Boot 5.8.1.41 Changes
 
 * Suport for secure boot.
