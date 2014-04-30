@@ -1,5 +1,12 @@
 # Changes in the lsi-v2010.03 Branch
 
+## U-Boot 4.8.1.91 Changes
+
+* Classifier Memory Initialization.
+* Correctly handle enable/disable syscache parameter for 3500.
+* I2C updates for 3500.
+* PCIe/SRIO updates for 3500.
+
 ## U-Boot 4.8.1.90 Changes
 
 * Updated build to work with the new Yocto tools.
