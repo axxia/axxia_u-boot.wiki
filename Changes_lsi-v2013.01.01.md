@@ -1,5 +1,21 @@
 # Changes in the lsi-v2013.01.01 Branch
 
+## U-Boot 5.8.1.44 Changes
+
+* Allow user level access to the performance counters.
+* SPL mtest updates.
+	* No longer uses an invalid pointer for data line test.
+	* New arguments allow the number of iterations and the type
+	  of test, data, address, mtest, or all, to be specified.
+* EIOA network driver now allows multiple loads without reset.
+* L1/L2 ECC and Parity checking is now enabled.
+* MDIO clock offset and parity are now configurable using compile time
+  constants in include/configs/axxia.h and the U-Boot environment
+  variables mdio\_clk\_offset and mdio\_clk\_period.
+* For all memory regions that won't contain executable code, the XN
+  bit is now set in the page tables.
+* Only renegotiate the PHY link if necessary.
+
 ## U-Boot 5.8.1.43 Changes
 
 * Initial support for AVS.  The volatage offset table is not yet
