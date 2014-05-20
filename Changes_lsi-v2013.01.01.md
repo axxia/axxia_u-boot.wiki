@@ -1,5 +1,17 @@
 # Changes in the lsi-v2013.01.01 Branch
 
+## U-Boot 5.8.1.46 Changes
+
+* Preliminary (untested) support for the v1.1 5500.
+* Power down HSS6 when PEI1 is not used.
+
+## U-Boot 5.8.1.45 Changes
+
+* Corrected problems in the code that disables WFE when running on
+  v1.0 silicon.
+* Added support, disabled by default, for the watchdog timer.
+* The U-Boot environment is now available in the SPL.
+
 ## U-Boot 5.8.1.44 Changes
 
 * Allow user level access to the performance counters.
