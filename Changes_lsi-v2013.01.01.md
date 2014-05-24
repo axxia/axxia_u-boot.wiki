@@ -2,6 +2,14 @@
 
 ## U-Boot 5.8.1.46 Changes
 
+* Support for v1.0 (in secure mode) and v1.1 (in normal mode).
+
+## U-Boot 5.8.1.46 Changes
+
+* Secure Mode for v1.0 and v1.1.
+
+## U-Boot 5.8.1.46 Changes
+
 * Preliminary (untested) support for the v1.1 5500.
 * Power down HSS6 when PEI1 is not used.
 
