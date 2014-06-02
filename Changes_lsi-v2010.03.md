@@ -1,5 +1,18 @@
 # Changes in the lsi-v2010.03 Branch
 
+## U-Boot 4.8.1.93 Changes
+
+* Updated parameter support to match the final version 9 format.
+* Restored 3400 builds.
+
+## U-Boot 4.8.1.92 Changes
+
+* I2C and PCIe device tree updates for 3400.
+* SPD support for 3500.
+* Parameter support (version 9) for CMEM on 3500.
+* CMEM BIST support for 3500.
+* NAND support for 3500
+
 ## U-Boot 4.8.1.91 Changes
 
 * Classifier Memory Initialization.

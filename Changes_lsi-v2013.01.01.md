@@ -1,10 +1,39 @@
 # Changes in the lsi-v2013.01.01 Branch
 
-## U-Boot 5.8.1.46 Changes
+## U-Boot 5.8.1.53 Changes
+
+* Fix compile error when CONFIG_SPL_MTEST is defined.
+* Add support for single SMEM.
+
+## U-Boot 5.8.1.52 Changes
+
+* Remove debug code for watchdog timer reset test.
+* Add a chip reset after a pin reset on v1.1 silicon.  This is a
+  work-around for the stall after "Starting kernel...".
+
+## U-Boot 5.8.1.51 Changes
+
+* System Memory range testing now uses a software test instead of the
+  hardware bist.  When all of system memory is used, the hardware test
+  is still used.
+* Updated parameter file handling to match the latest version 9 paramters.
+
+## U-Boot 5.8.1.50 Changes
+
+* Switch to version 9 paramters.
+* Redundant parameter file support.
+
+## U-Boot 5.8.1.49 Changes
+
+* Don't enable secondary cores when in normal mode, as this is handled
+  by Linux.
+* Run U-Boot in normal mode to allow access to USB.
+
+## U-Boot 5.8.1.48 Changes
 
 * Support for v1.0 (in secure mode) and v1.1 (in normal mode).
 
-## U-Boot 5.8.1.46 Changes
+## U-Boot 5.8.1.47 Changes
 
 * Secure Mode for v1.0 and v1.1.
 
