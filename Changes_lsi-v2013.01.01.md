@@ -1,5 +1,28 @@
 # Changes in the lsi-v2013.01.01 Branch
 
+## U-Boot 5.8.1.55 Changes
+
+* Update the global SPL image structure after loading the second
+  U-Boot image.
+* Start the watchdog timer before initialization.  Without this,
+  errors caused by a parameter file update will be fatal.
+* Support booting on v1.0 hardware with v1.1 parameters.  This means
+  that the FAB and SYS PLLs will be set to default values on v1.0,
+  ignoring the parameters.
+* Display the parameter description field when reading parameters.
+* Added option to leave the watchdog timer running when leaving
+  U-Boot.  To do this, define LEAVE_WATCHDOG_ON.
+* Fixed boot failure when using copy B of the parameters.
+* SPL memory test ranges are now passed correctly.
+
+## U-Boot 5.8.1.54 Changes
+
+* Redundant boot support for U-Boot images.
+* Suppress erroneous error messages about Parameter magic numbers during boot.
+* Only map LSM (256K) instead of the first 1G for SPL.
+* Remove chip reset after pin reset added in 5.8.1.52.  The original
+  issues was an inadvertent write to the lor register.
+
 ## U-Boot 5.8.1.53 Changes
 
 * Fix compile error when CONFIG_SPL_MTEST is defined.

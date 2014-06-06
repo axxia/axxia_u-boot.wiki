@@ -22,8 +22,8 @@ It is assumed that a Linux host is used to build and that tools are
 avilable to target ARM A15.
 
 The cross compilation tools, mentioned above, should be in the PATH
-and CROSS_COMPILE should contain the proper prefix.  ARCH should be
-set to arm.
+and CROSS_COMPILE should contain the proper prefix.  SYSROOT should
+point to the tools sysroot for arm.  ARCH should be set to arm.
 
 ## A Clone of the LSI U-Boot Repository
 
@@ -80,8 +80,10 @@ make
 
 Where <board type> is either axxia-55xx-sim, axxia-55xx-emu, or axxia-55xx.
 
-u-boot.bin is U-Boot.
+u-boot.bin or u-boot.img is U-Boot.
 spl/u-boot-spl.bin is the SPL.
+
+Note that if the redundant boot feature is enabled, u-boot.img is required.
 
 # Updating the SPL and U-Boot
 
@@ -101,7 +103,7 @@ host.  First load the RTE on the external host, then do the following.
 ```text
 ncpBootMem -a write -r prom -o 0 <u-boot-spl.bin>
 ncpBootMem -a write -r prom -o 0x40000 <binary parameter file>
-ncpBootMem -a write -r prom -o 0x100000 <u-boot.bin>
+ncpBootMem -a write -r prom -o 0x100000 <u-boot.bin or u-boot.img>
 ```
 
 ### Using U-Boot
@@ -167,7 +169,6 @@ data path instead of the FEMAC as a network interface.  This is
 described below in "Using EIOA as a Network Interface".
 
 Once linux.fit is in memory, "bootm 4000000" will start Linux.
-
 
 # Appendices
 
