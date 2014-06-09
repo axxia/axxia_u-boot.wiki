@@ -1,5 +1,10 @@
 # Changes in the lsi-v2010.03 Branch
 
+## U-Boot 4.8.1.94 Changes
+
+* Updates for OSE on 3500.
+* Address bit setting fix for 3500 BIST.
+
 ## U-Boot 4.8.1.93 Changes
 
 * Updated parameter support to match the final version 9 format.
