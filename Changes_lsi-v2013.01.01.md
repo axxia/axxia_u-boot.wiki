@@ -1,5 +1,19 @@
 # Changes in the lsi-v2013.01.01 Branch
 
+## U-Boot 5.8.1.56 Changes
+
+* Reduce the number of watchdog updates while testing memory.
+* Fixed compiler warnings, and add -Werror (turn warnings into errors)
+  to the C flags.
+* Add a warning when failing on voltage out of range.
+* Enable the watchdog timer earlier in U-Boot.
+* Fixes for thumb builds and register usage in assembler called by C.
+* Turn off debug output during system memory initialization.
+* Errata 812169 from ARM applies to our hardware.  U-Boot now sets bit
+  7 in the L2ACTLR as recommended by ARM.
+* Updated PCIe code so that the Gen2 speed change work-around is only
+  used on v1.0 hardware.
+
 ## U-Boot 5.8.1.55 Changes
 
 * Update the global SPL image structure after loading the second
