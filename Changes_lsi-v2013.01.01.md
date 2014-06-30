@@ -1,5 +1,26 @@
 # Changes in the lsi-v2013.01.01 Branch
 
+## U-Boot 5.8.1.59 Changes
+
+* Updated sysmem init to set the correct values for tinit and
+  cke_inactive.
+
+## U-Boot 5.8.1.58 Changes
+
+* Handle signed/encrypted images when redundant boot is enabled.
+* Allow more flexible ranges in spl_mtest.
+
+## U-Boot 5.8.1.57 Changes
+
+* Remove 64 bit divisions, use lldiv() or do_div() as needed.
+* Enable exceptions.
+* Return the current frequency in get_tbclk().
+* Leave memory from the end of U-Boot up to 1G available.
+* Corrected page table entries used by spl mtest.
+* Support for partial goods.
+* In simulation, change bootargs to have Linux use virtio
+  (axxia-55xx-sim-virtio) or mmc (axxia-55xx-sim-mmc) as desired.
+
 ## U-Boot 5.8.1.56 Changes
 
 * Reduce the number of watchdog updates while testing memory.

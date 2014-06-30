@@ -82,17 +82,62 @@ Write <output> (created above) to offset 0 in serial flash.
 
 After "make" (above) u-boot.img is the 3rd stage.
 
-## Update SPI Device 0
+## Update SPI Device 0 or 1
 
 Put <output> (from above) at offset 0 and u-boot.img (from above) at
-offset 0x200000.
+offset 0x200000 in SPI device 0.  Note that on devices with serial
+eeprom instead of serial flash, the 3rd stage must be loaded from the
+network, nand, or some larger SPI device.
 
-Using the external host, after loading the RTE,
+There are two SPI devices, 0 and 1.  Device 0 will be used by the boot
+rom to load the 2nd stage.  It is possible to switch the address of
+the devices as follows.
+
+### Galveston
+
+SW1.11 [SPI/NAND FLASH boot selection]
+Down = Primary
+  Up = Backup
+
+### Mission
+
+Internal jumper (?).
+
+### El Paso, Junction, or Progresso
+
+SW12 [?]
+Down = ?
+  Up = ?
+
+### Using the external or internal host, after loading the RTE,
 
 ```text
 $ ncpBootMem -a write -r prom <the 2nd stage image created above>
 $ ncpBootMem -a write -r prom -o 0x200000 <the 3rd stage image created above>
 ```
+
+To write to the backup SPI device, add '-b' to the ncpBootMem options.
+
+### At the U-Boot Prompt
+
+Use tftp to get the 2nd stage image and binary parameters into memory.
+Once that has been done, update SPI device 0 using the 'ssp' command.
+
+```text
+ACP2=> setenv autoload no ; dhcp
+ACP2=> tftp 4000000 <binary parameter file on server>
+ACP2=> tftp 4010000 <u-boot.bin, 2nd stage binary on server>
+ACP2=> ssp w 0 4010000 0 1fc00
+ACP2=> ssp w 0 4000000 1fc00 400
+```
+
+Note that this can be done at the 3rd stage prompt as well.
+
+To write to the backup SPI devcie, change the device from 0 to 1, for
+example, "ssp w 0 ..." would become "ssp w 1 ...".
+
+If the boot fails after updating the 2nd stage, switch to the backup
+SPI device.
 
 ## Enable the Internal Cores and L2s
 
