@@ -1,5 +1,16 @@
 # Changes in the lsi-v2013.01.01 Branch
 
+## U-Boot 5.8.1.61 Changes
+
+* Power down HSS0-4 lanes after EIOA downloads.
+* Fix single SMEM operation with DDR retention enabled.
+
+## U-Boot 5.8.1.60 Changes
+
+* Redundant/Secure Boot Updates
+	* Don't boot unsigned/unencrypted images if secure boot is enabled.
+	* Require U-Boot image files as input for secure boot.
+
 ## U-Boot 5.8.1.59 Changes
 
 * Updated sysmem init to set the correct values for tinit and
