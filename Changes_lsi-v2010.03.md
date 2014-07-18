@@ -1,5 +1,15 @@
 # Changes in the lsi-v2010.03 Branch
 
+## U-Boot 4.8.1.97 Changes
+
+* EIOA support for 3500, including the Marvel 88E1111 phy.
+* SRIO serdes support for 3500.
+
+## U-Boot 4.8.1.96 Changes
+
+* Fix 3400 NAND issues caused by adding support for 3500.
+* Updates to allow booting OSE.
+
 ## U-Boot 4.8.1.95 Changes
 
 * Reset updates for 3500.
