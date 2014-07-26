@@ -1,5 +1,17 @@
 # Changes in the lsi-v2013.01.01 Branch
 
+## U-Boot 5.8.1.63 Changes
+
+* EIOA Updates
+	* Fix slot for gmac1/gmac7
+	* Fix tagGenMSB for gmac19/gmac20.
+	* Support for copper PHYs and AN
+* Update the watchdog during spl_mtest.
+
+## U-Boot 5.8.1.62 Changes
+
+* EIOA updates for gmacs 1, 17, 19, and 20.
+
 ## U-Boot 5.8.1.61 Changes
 
 * Power down HSS0-4 lanes after EIOA downloads.
