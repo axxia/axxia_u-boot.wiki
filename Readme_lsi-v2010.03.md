@@ -170,3 +170,31 @@ ACP2> setenv plb6\_paam 1
 ACP2> setenv ad\_value 0x61
 ACP2> setenv osgroup0 0x30000df1:0:0x100
 ```
+
+# Boot Sequence
+
+## Cold Start
+
+After turning on the power, or a system/chip reset, this is what
+happens.  Note that this assumes the target is in internal boot mode
+and the boot target is ROM.
+
+* All cores are enabled and start execution at 0xfffffffe, which is
+  the last word in ROM.  Core 0 continues executing ROM code, all
+  other cores are set to jump to offset 0 in system memory when an
+  interrupt is received, and then put in the WFI state.
+* Core 0 sets up the system enough to read SPI device 0 and access
+  LCM, then reads 128K from offset 0 in SPI device 0 to offset 0 in
+  LCM.  It then jumps to offset 0 in LCM.
+* U-Boot (2nd stage) is executed by core 0 in LCM.  System memory is
+  initialized and U-Boot (the 3rd stage) gets put in system memory at
+  offset 0.  Core 0 jumps to offset 0 in system memory.
+* U-Boot (3rd stage) is executed by core 0 in system memory.  After
+  setting up spin tables, core 0 sends an IPI to all other cores that
+  will be used by the system.  The other cores jump to offset 0 in
+  system memory and are placed in a loop waiting for the OS to set the
+  entry address in the spin table.  Core 0 loads the OS into system
+  memory and jumps to the OS.
+* The OS writes an address to the spin tables of the secondary cores.
+  Once the secondary cores see the address change, they jump to it and
+  enter the control of the OS.

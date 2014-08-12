@@ -1,5 +1,13 @@
 # Changes in the lsi-v2010.03 Branch
 
+## U-Boot 4.8.1.98 Changes
+
+* EIOA changes for autoneg and Marvel PHY speed changes.
+* PCIe enumeration in the 2nd stage.
+* DDR initialization merge with the RTE.
+* Clear MCSRR1 and CSRR1.  RISCWatch expects these to be clear and
+  they are not on 3500.
+
 ## U-Boot 4.8.1.97 Changes
 
 * EIOA support for 3500, including the Marvel 88E1111 phy.
