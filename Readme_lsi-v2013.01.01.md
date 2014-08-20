@@ -260,7 +260,8 @@ The first port that receives the packet is used for further communication.
 #### macspeed
 
 ```text
-10MH, 10MF, 100MH, 100MF, 1G, 10G
+10MH, 10MF, 100MH, 100MF, 1G, 10G.
+When variable is not defined, auto negotiation is used.
 ```
 
 #### phymedia
