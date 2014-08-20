@@ -274,3 +274,13 @@ fiber, copper
 ```text
 Value of phy address when phymedia is copper.
 ```
+#### ad_value
+
+```text
+Bits 5-8 of MII register 4 will be set to this value when phymedia is copper and auto negotiation is used.
+```
+#### ge_ad_value
+
+```text
+Bits 8,9 of MII register 9 will be set to this value when phymedia is copper and auto negotiation is used.
+```
