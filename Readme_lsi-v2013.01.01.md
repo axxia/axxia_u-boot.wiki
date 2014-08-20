@@ -266,5 +266,10 @@ The first port that receives the packet is used for further communication.
 #### phymedia
 
 ```text
-fiber
+fiber, copper
+```
+#### phy_address
+
+```text
+Value of phy address when phymedia is copper.
 ```
