@@ -1,5 +1,20 @@
 # Changes in the lsi-v2013.01.01 Branch
 
+## U-Boot 5.8.1.65 Changes
+
+* Fixed USB ULPI reads.
+* Align the reset cpu fabric sequence so it fits in one cache line and
+  keep the compiler from optimizing out the read back of the reset
+  control register
+
+## U-Boot 5.8.1.64 Changes
+
+* Work arounds for ARM Errata.
+  * 8111981
+  * ? (see BZ 49133 or commit ab815bdb40b13461214d7f5f38b6e2e9ffa657ea)
+* Support for Spansion S25FL164K.
+* Hybrid mbist support.
+
 ## U-Boot 5.8.1.63 Changes
 
 * EIOA Updates
