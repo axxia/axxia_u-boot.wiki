@@ -1,5 +1,11 @@
 # Changes in the lsi-v2010.03 Branch
 
+## U-Boot 4.8.1.99 Changes
+
+* Adds work-around for a 3500 reset issue.  The PPC clocks will be
+  switched to reference before a chip or system reset.
+* Updated 3500 PCIe serdes config for the endpoint modes.
+
 ## U-Boot 4.8.1.98 Changes
 
 * EIOA changes for autoneg and Marvel PHY speed changes.
