@@ -1,5 +1,9 @@
 # Changes in the lsi-v2013.01.01 Branch
 
+## U-Boot 5.8.1.66 Changes
+
+* Set tref_enable during DDR controller initialization.
+
 ## U-Boot 5.8.1.65 Changes
 
 * Fixed USB ULPI reads.
