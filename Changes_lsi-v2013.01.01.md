@@ -1,5 +1,13 @@
 # Changes in the lsi-v2013.01.01 Branch
 
+## U-Boot 5.8.1.67 Changes
+
+* Updated defines related to memory usage, and added comments.  See
+  include/configs/axxia-arm.h.
+* Calculate the size of secure images before reading them from flash.
+* New API for axxia\_hybrid\_mbist().
+* Power down unused serdes channels.
+
 ## U-Boot 5.8.1.66 Changes
 
 * Set tref_enable during DDR controller initialization.
