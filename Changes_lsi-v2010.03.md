@@ -1,5 +1,11 @@
 # Changes in the lsi-v2010.03 Branch
 
+## U-Boot 4.8.1.100 Changes
+
+* DDR initialization updates.
+* Added a new target, noflash, for 3500.
+* MSI support in the built-in device tree.
+
 ## U-Boot 4.8.1.99 Changes
 
 * Adds work-around for a 3500 reset issue.  The PPC clocks will be
