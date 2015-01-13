@@ -1,5 +1,29 @@
 # Changes in the lsi-v2013.01.01 Branch
 
+## U-Boot 5.8.1.70 Changes
+
+* QoS support for AXI priority.  If ccn\_qos\_rni6\_s0 is set in the
+  U-Boot environment, so\_qos\_control will be set to that value.
+* Updated the sbb command messages and error handling.  In the
+  previous version, an unsigned, and optionally unencrypted, image
+  would boot with secure boot enabled.
+* PCIe speed change and enumeration now only applies when in root
+  complex mode.
+
+## U-Boot 5.8.1.69 Changes
+
+* Make 'sbb verify' pass for all images when secure boot is disabled.
+
+## U-Boot 5.8.1.68 Changes
+
+* Work-around when using the SBB to validated images.  To avoid
+  lockups, the 'aux_ctl' register needs to be set to 0x9 while the SBB
+  is validating images.
+* Now reads the CNTPCT value correctly In the work-around for
+  ARM 811981.
+* Added support for SRIO 16 bit transport ID.  Controlled by the
+  parameter file.
+
 ## U-Boot 5.8.1.67 Changes
 
 * Updated defines related to memory usage, and added comments.  See
