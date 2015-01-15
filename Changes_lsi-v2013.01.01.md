@@ -1,6 +1,6 @@
 # Changes in the lsi-v2013.01.01 Branch
 
-## U-Boot 5.8.1.70 Changes
+## U-Boot 5.8.1.71 Changes
 
 * Corrected the sbb command return codes.
 
