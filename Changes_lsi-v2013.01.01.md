@@ -2,6 +2,10 @@
 
 ## U-Boot 5.8.1.70 Changes
 
+* Corrected the sbb command return codes.
+
+## U-Boot 5.8.1.70 Changes
+
 * QoS support for AXI priority.  If ccn\_qos\_rni6\_s0 is set in the
   U-Boot environment, so\_qos\_control will be set to that value.
 * Updated the sbb command messages and error handling.  In the
