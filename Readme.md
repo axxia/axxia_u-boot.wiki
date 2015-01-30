@@ -32,6 +32,17 @@ and CROSS_COMPILE should contain the proper prefix.  SYSROOT should
 point to the tools sysroot for arm.  ARCH should be set to arm for
 5500 or arm64 for 5600.
 
+When building for 5600 or Lionfish, the secure moniotor from the Axxia ARM trusest firmware repository (https://github.com/lsigithub/arm-trusted-firmware_public.git) is required.  To build it, do the following.
+
+### The Secure Monitor (Required for 5600 or Lionfish)
+
+```text
+git clone https://github.com/lsigithub/arm-trusted-firmware_public.git
+git checkout --track -b x9xlf origin/x9xlf
+make bl31
+${CROSS_COMPILE}objcopy -I binary -O elf64-littleaarch64 -B aarch64 --rename-section .data=.monitor build/axxia/release/bl31.bin build/axxia/release/bl31.o
+```
+
 ## A Clone of the Axxia U-Boot Repository
 
 To get a local copy of the Axxia U-Boot source tree, do the following.
@@ -104,16 +115,23 @@ $ git checkout <name of the new branch>
 
 ```text
 make <board type>_config
-make
+```
+
+For 5600 or Lionfish, copy bl31.o (created above) to the spl directory.
+
+```text
+make all spl/u-boot-spl.img
 ```
 
 Where <board type> is either axxia-55xx-sim, axxia-55xx-emu,
-axxia-55xx, axm56xx\_sim, or axm56xx\_emu for the lsi-v2013.01.01 branch.  For the axxia-dev branch, use axm56xx\_sim\_config etc.
+axxia-55xx, axm56xx\_sim, or axm56xx\_emu for the lsi-v2013.01.01
+branch.  For the axxia-dev branch, use axm56xx\_sim\_config (for 5600
+simulation) or axmXlf\_sim\_config (for Lionfish simulation).
 
 u-boot.bin or u-boot.img is U-Boot. spl/u-boot-spl.img or
 spl/u-boot-spl.bin is the SPL.
 
-Note that for 56xx and Lionfis, u-boot-spl.img; for 55xx, use u-boot-spl.bin.
+Note that for 56xx and Lionfish, u-boot-spl.img; for 55xx, use u-boot-spl.bin.
 
 # Updating the SPL and U-Boot
 
