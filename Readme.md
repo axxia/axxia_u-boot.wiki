@@ -17,6 +17,9 @@ allow an operating system to be loaded.
 
 3. Once control is transferred to U-Boot, a prompt is available on uart0.
 
+Note that redundant boot, secure boot, and the U-Boot prompt, are not
+available in simulation.
+
 # Local Builds and Modifications
 
 ## Build Environment
@@ -40,8 +43,8 @@ $ git checkout --track -b lsi-v2013.01.01 origin/lsi-v2013.01.01
 $ git checkout --track -b axxia-dev origin/axxia-dev
 ```
 
-Note that axxia-dev can be used for 5500 or 5600, but is only tested
-on 5600. For 5500, use lsi-v2013.01.01.
+Note that axxia-dev can be used for 5500, 5600, or Lionfish, but is
+only tested on 5600 -- For 5500, use lsi-v2013.01.01.
 
 When updates or available,
 
@@ -90,7 +93,7 @@ for 5500 or
 $ git checkout axxia-dev
 ```
 
-for 5600 and then.
+for 5600/Lionfish.
 
 ```text
 $ git branch <name of the new branch> <tag name OR commit number>
@@ -105,20 +108,23 @@ make
 ```
 
 Where <board type> is either axxia-55xx-sim, axxia-55xx-emu,
-axxia-55xx, axm56xx\_sim, or axm56xx\_emu.
+axxia-55xx, axm56xx\_sim, or axm56xx\_emu for the lsi-v2013.01.01 branch.  For the axxia-dev branch, use axm56xx\_sim\_config etc.
 
-u-boot.bin or u-boot.img is U-Boot.
+u-boot.bin or u-boot.img is U-Boot. spl/u-boot-spl.img or
 spl/u-boot-spl.bin is the SPL.
 
-Note that if the redundant boot feature is enabled, u-boot.img is required.
+Note that for 56xx and Lionfis, u-boot-spl.img; for 55xx, use u-boot-spl.bin.
 
 # Updating the SPL and U-Boot
 
 ## Simulation
 
-The SPL is not used in simulation, simply copy u-boot.bin to the
+The SPL is not used in 55xx simulation, simply copy u-boot.bin to the
 simulation directory.  If the topology file specifies a name other
 than u-boot.bin, rename it.
+
+For 56xx or Lionfis, copy u-boot-spl.img and u-boot.bin to the
+simulation directory.
 
 ## Emulation or Hardware
 
