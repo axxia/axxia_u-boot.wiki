@@ -1,5 +1,12 @@
 # Changes in the lsi-v2010.03 Branch
 
+## U-Boot 4.8.1.101 Changes
+
+* Added AXM35xx EIOA auto-neg support for Copper PHY all speeds.
+* Updated plb6 hang pulse count value for AXM35xx. For first time boot, users
+  will need to unset env variable plb6_hpc
+* Added PCIe x1 config support for all combinations of PEI cores
+
 ## U-Boot 4.8.1.100 Changes
 
 * DDR initialization updates.
