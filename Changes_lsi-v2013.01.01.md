@@ -1,5 +1,30 @@
 # Changes in the lsi-v2013.01.01 Branch
 
+## U-Boot 5.8.1.75 Changes
+
+* Update CMEM initialization to set the SRT bit in the DRAM MR2
+  register when 'highTemperature' is set in the parameters.
+
+## U-Boot 5.8.1.74 Changes
+
+* Don't set ccn\_qos\_rni6\_s0 in simulation.
+
+## U-Boot 5.8.1.73 Changes
+
+* Add the option, on by default, to leave the L3 cache in SFONLY mode.
+  This is a work-around for occasionaly problems noticed when booting
+  Linux.  Make sure to get a version of Linux that re-enables the L3.
+* Don't call the watchdog reset function in udelay().
+* If ccn\_qos\_rni6\_s0 is not set in the U-Boot environment, use a
+  default value of 0x00cc000c.  The default is defined in
+  include/configs/axxia-arm.h.
+* Fix compile errors when DEBUG is defined.  Only errors in Axxia
+  specific code are fixed.
+
+## U-Boot 5.8.1.72 Changes
+
+* Removed SBB lockup test code that got checked in by mistake.
+
 ## U-Boot 5.8.1.71 Changes
 
 * Corrected the sbb command return codes.
