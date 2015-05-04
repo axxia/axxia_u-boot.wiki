@@ -2,7 +2,7 @@
 
 ## U-Boot 5.8.1.75 Changes
 
-* Update CMEM initialization to set the SRT bit in the DRAM MR2
+* Update SMEM initialization to set the SRT bit in the DRAM MR2
   register when 'highTemperature' is set in the parameters.
 
 ## U-Boot 5.8.1.74 Changes
