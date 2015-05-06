@@ -7,10 +7,12 @@ allow an operating system to be loaded.
    Loader (SPL) into the asic's local memory.  If the secure boot
    feature is available, it will optionally verify and decrypt the SPL
    before transferring control to it.  If the redundant boot feature
-   is enabled (5600 only), the SPL image to load will be selected
-   based on the sequence number of the available images and the cause
-   of the last reset.  As the first stage is not based on U-Boot, and
-   cannnot be modified, it is not discussed here.
+   is enabled (not available on 5500), the SPL image to load will be
+   selected based on the sequence number of the available images and
+   the cause of the last reset.  As the first stage is not based on
+   U-Boot, and cannnot be modified, it is not discussed here.  In the
+   X9 or XLF simulation environment, a binary of the bootrom will be
+   provided.
 
 2. After control is transferred to the SPL, system memory is
    initialized and U-Boot is loaded into system memory.
@@ -25,27 +27,22 @@ available in simulation.
 ## Build Environment
 
 It is assumed that a Linux host is used to build and that tools are
-avilable to target ARM A15 (5500) or ARM A57 (5600).
+avilable to target aarch32 (5500) or aarch64 (X9 or XLF).
 
 The cross compilation tools, mentioned above, should be in the PATH
 and CROSS_COMPILE should contain the proper prefix.  SYSROOT should
-point to the tools sysroot for arm.  ARCH should be set to arm for
-5500 or arm64 for 5600.
+point to the tools sysroot for arm if required by the tools.  ARCH
+should be set to arm for 5500 or arm64 for X9 or XLF.
 
-When building for 5600 or Lionfish, the secure moniotor from the Axxia ARM trusest firmware repository (https://github.com/lsigithub/arm-trusted-firmware_public.git) is required.  To build it, do the following.
-
-### The Secure Monitor (Required for 5600 or Lionfish)
-
-```text
-git clone https://github.com/lsigithub/arm-trusted-firmware_public.git
-git checkout --track -b x9xlf origin/x9xlf
-make bl31
-${CROSS_COMPILE}objcopy -I binary -O elf64-littleaarch64 -B aarch64 --rename-section .data=.monitor build/axxia/release/bl31.bin build/axxia/release/bl31.o
-```
+When building for X9 or XLF, the secure moniotor from the Axxia ARM
+trusest firmware repository
+(https://github.com/lsigithub/arm-trusted-firmware_public.git) is
+required.  To build it, see the wiki for that repository.
 
 ## A Clone of the Axxia U-Boot Repository
 
 To get a local copy of the Axxia U-Boot source tree, do the following.
+Use axxia-dev X9, or XLF, and lsi-v2013.01.01 for 5500.
 
 ```text
 $ git clone https://github.com/lsigithub/lsi_axxia_uboot_public.git
@@ -53,9 +50,6 @@ $ cd lsi_axxia_uboot_public
 $ git checkout --track -b lsi-v2013.01.01 origin/lsi-v2013.01.01
 $ git checkout --track -b axxia-dev origin/axxia-dev
 ```
-
-Note that axxia-dev can be used for 5500, 5600, or Lionfish, but is
-only tested on 5600 -- For 5500, use lsi-v2013.01.01.
 
 When updates or available,
 
@@ -104,11 +98,10 @@ for 5500 or
 $ git checkout axxia-dev
 ```
 
-for 5600/Lionfish.
+for X9 or XLF.  Then,
 
 ```text
-$ git branch <name of the new branch> <tag name OR commit number>
-$ git checkout <name of the new branch>
+$ git checkout -b <name of the new branch> <tag name OR commit number>
 ```
 
 ## Build
@@ -117,43 +110,53 @@ $ git checkout <name of the new branch>
 make <board type>_config
 ```
 
-For 5600 or Lionfish, copy bl31.o (created above) to the spl directory.
+For X9 or XLF, copy bl31.o (created above) to the spl directory.
 
 ```text
-make all spl/u-boot-spl.img
+make
+./tools/mkimage -A arm -T firmware -C none -a 0 -e 0 -n XLOADER \
+    -d spl/u-boot-spl.bin spl/u-boot-spl.img
 ```
 
-Where <board type> is either axxia-55xx-sim, axxia-55xx-emu,
-axxia-55xx, axm56xx\_sim, or axm56xx\_emu for the lsi-v2013.01.01
-branch.  For the axxia-dev branch, use axm56xx\_sim\_config (for 5600
-simulation) or axmXlf\_sim\_config (for Lionfish simulation).
+Where <board type> is either axxia-55xx-sim, axxia-55xx-emu, or
+axxia-55xx for the lsi-v2013.01.01 branch.  On the axxia-dev branch,
+use axm56xx\_sim\_config. axm56xx\_emu\_config, axmXlf\_sim\_config,
+or axmXlf\_emu\_config.
 
 u-boot.bin or u-boot.img is U-Boot. spl/u-boot-spl.img or
 spl/u-boot-spl.bin is the SPL.
 
-Note that for 56xx and Lionfish, u-boot-spl.img; for 55xx, use u-boot-spl.bin.
+Note that for X9 and XLF, u-boot-spl.img; for 5500, use u-boot-spl.bin.
 
 # Updating the SPL and U-Boot
 
 ## Simulation
 
-The SPL is not used in 55xx simulation, simply copy u-boot.bin to the
+The SPL is not used in 5500 simulation, simply copy u-boot.bin to the
 simulation directory.  If the topology file specifies a name other
 than u-boot.bin, rename it.
 
-For 56xx or Lionfis, copy u-boot-spl.img and u-boot.bin to the
-simulation directory.
+For X9 or XLF, copy u-boot-spl.img and u-boot.bin to the simulation
+directory.
 
 ## Emulation or Hardware
 
 ### Using the External Host to Update Serial Flash
 
 The SPL and U-Boot can be written to serial flash from the external
-host.  First load the RTE on the external host, then do the following.
+host.  First load the RTE on the external host, then do the following for 5500.
 
 ```text
 ncpBootMem -a write -r prom -o 0 <u-boot-spl.bin>
 ncpBootMem -a write -r prom -o 0x40000 <binary parameter file>
+ncpBootMem -a write -r prom -o 0x100000 <u-boot.bin or u-boot.img>
+```
+
+For X9 or XLF,
+
+```text
+ncpBootMem -a write -r prom -o 0 <u-boot-spl.img>
+ncpBootMem -a write -r prom -o 0x80000 <binary parameter file>
 ncpBootMem -a write -r prom -o 0x100000 <u-boot.bin or u-boot.img>
 ```
 
@@ -162,7 +165,7 @@ ncpBootMem -a write -r prom -o 0x100000 <u-boot.bin or u-boot.img>
 If you can get to the U-Boot prompt, update the SPL, parameters, and
 U-Boot as follows.  Note that getting images into memory could be
 accomplished using the network interface (dhcp, tftp), an external
-host, or a JTAG debugger.
+host, or a JTAG debugger.  For 5500.
 
 ```text
 => sf probe 0
@@ -177,10 +180,27 @@ host, or a JTAG debugger.
 => sf write $(loadaddr) 100000 200000
 ```
 
+For X9 or XLF.
+
+```text
+=> sf probe 0
+=> sf erase 0 40000
+<copy the SPL image into memory at $(loadaddr)>
+=> sf write $(loadaddr) 0 40000
+=> sf erase 80000 10000
+<copy the binary parameter file into memory at $(loadaddr)>
+=> sf write $(loadaddr) 80000 10000
+=> sf erase 100000 200000
+<copy the U-Boot binary into memory at $(loadaddr)>
+=> sf write $(loadaddr) 100000 200000
+```
+
 ### Using DS-5
 
 For new systems, or systems that will not get to the U-Boot prompt, it
 is possible to use the ARM DS-5 debugger.  The steps are as follows.
+Note that this is only available for 5500 at present; support for X9
+and XLF will be added when hardware is avaialable.
 
 1. Erase at least the first sector of serial flash.
 2. Reset the system.
@@ -209,17 +229,23 @@ update the SPL and U-Boot as described above.
 
 # Booting a Linux Image
 
-Creating a Linux image is described in the lsi\_axxia\_yocto\_public
-wiki, "Non-Yocto Build Instructions"
-[https://github.com/lsigithub/lsi_axxia_yocto_public/wiki/NonYoctoBuildInstructions].
+Creating a Linux image for 5500 is described in the
+lsi\_axxia\_yocto\_public\_3.10 wiki, "Non-Yocto Build Instructions"
+[https://github.com/lsigithub/lsi_axxia_yocto_public_3.10/wiki/NonYoctoBuildInstructions].
 
-linux.fit from the above will have to be placed in memory at the load
-address.  In this case, 0x04000000.  This can be accomplished using
-the network, a copy from serial flash, etc.  It is possible to use the
-data path instead of the FEMAC as a network interface.  This is
-described below in "Using EIOA as a Network Interface".
+For X9 or XLF, use the build instructions at
+[https://github.com/lsigithub/linux_public/wiki].
 
-Once linux.fit is in memory, "bootm 4000000" will start Linux.
+Put linux.fit, from the above, in memory at the load address.  In
+simulation, linux.fit should only contain the Linux kernel.  For
+emulation or hardware, linux.fit should contain the Linux kernel and
+the device tree.  In simulation, copy the device tree binary to the
+simulation directory.  This can be accomplished using the network, a
+copy from serial flash, etc.  It is possible to use the data path
+instead of the FEMAC as a network interface.  This is described below
+in "Using EIOA as a Network Interface".
+
+Once linux.fit is in memory, "bootm $(loadaddr)" will start Linux.
 
 # Appendices
 
