@@ -1,5 +1,45 @@
 # Changes in the axxia-dev Branch
 
+## U-Boot 6.8.1.19 Changes
+
+* Support the xHCI USB controller.
+* X9 PCIe now uses correct iATU settings for outbound access.
+
+## U-Boot 6.8.1.18 Changes
+
+* Updated X9/XLF PCIe to us 0x11 for LTSSm.
+
+## U-Boot 6.8.1.17 Changes
+
+* Fix GIC addresses on XLF.
+
+## U-Boot 6.8.1.16 Changes
+
+* Force PHY link to 10M/half in XLF emulation.
+* Corrected an incorrect physical access in MMAP-SCP (XLF).
+
+## U-Boot 6.8.1.15 Changes
+
+* Further updates for XLF emulation.
+
+## U-Boot 6.8.1.14 Changes
+
+* Updates for XLF emulation.
+* Initialize the OS lock (X9 and XLF).
+
+## U-Boot 6.8.1.13 Changes
+
+* Use the same GIC addresses for simulation and emulation/hardware.
+
+## U-Boot 6.8.1.12 Changes
+
+* PCIe designware driver support for simulation.
+* Fix variable sizes in the environment structure.  Note that the
+  environment will have to be restored after loading this version!
+* Update the default environment for X9 emulation.
+* Remove cluster coherency code.  This has to be done in the monitor
+  in X9/XLF.
+
 ## U-Boot 6.8.1.11 Changes
 
 * Use serial flash to store the U-Boot environment in X9 simulation.
