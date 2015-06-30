@@ -1,5 +1,9 @@
 # Changes in the axxia-dev Branch
 
+## U-Boot 6.8.1.20 Changes
+
+* Change the GIC address in XLF simulation to match emulation.
+
 ## U-Boot 6.8.1.19 Changes
 
 * Support the xHCI USB controller.
