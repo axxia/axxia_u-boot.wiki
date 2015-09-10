@@ -1,5 +1,23 @@
 # Changes in the lsi-v2010.03 Branch
 
+## U-Boot 4.8.1.104 Changes
+
+* Set chipType in cmem-version correctly on 3500.
+
+## U-Boot 4.8.1.103 Changes
+
+* Change the PLB6 hpc value while USB is in use and restore the
+  original value afterwards.
+* Updated DDR initialization sequence.
+  * Explicitly disable the PHY read path during write leveling.
+  * Set SDRAM MR2 SRT bit for hight temp DRAM.
+  * Added CMEM DDR sanity check after training.
+
+## U-Boot 4.8.1.102 Changes
+
+* Added a device tree entry for the TRNG, AXM35xx.  This allows the
+  TRNG to be used in Linux on AXM35xx.
+
 ## U-Boot 4.8.1.101 Changes
 
 * Added AXM35xx EIOA auto-neg support for Copper PHY all speeds.
@@ -42,8 +60,8 @@
 * Reset updates for 3500.
 	* Use the right masks when reading the reset status registers.
 	* Use the syscon registers instead of dbcr0 to initiate
-          resets.  If this isn't done, the reset status register may not be
-          correct while the boot rom is executing.
+      resets.  If this isn't done, the reset status register may not be
+      correct while the boot rom is executing.
 * Working support for NAND on 3500.
 * Use a separate device tree if one is provided.
 
