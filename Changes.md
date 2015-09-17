@@ -1,5 +1,32 @@
 # Changes in the axxia-dev Branch
 
+## U-Boot 6.8.1.26 Changes
+
+* Add SBB support to SPL and U-Boot on X9 and XLF.
+
+## U-Boot 6.8.1.25 Changes
+
+* Support for PCIe 0 DW in XLF emulation.
+
+## U-Boot 6.8.1.24 Changes
+
+* Add DMA support to the SSP driver.
+
+## U-Boot 6.8.1.23 Changes
+
+* Leave L3 enabled by default.
+
+## U-Boot 6.8.1.22 Changes
+
+* Add a compile time option to leave the L3 cache in SFONLY.
+* Don't require GCC 5.
+
+## U-Boot 6.8.1.21 Changes
+
+* Update the compile flags for XLF to include Cortex-A53 errata.
+* Add support for compiling with GCC 5.
+* Enable memory access and test commands.
+
 ## U-Boot 6.8.1.20 Changes
 
 * Change the GIC address in XLF simulation to match emulation.
