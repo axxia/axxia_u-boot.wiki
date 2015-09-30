@@ -1,5 +1,34 @@
 # Changes in the lsi-v2013.01.01 Branch
 
+## U-Boot 5.8.1.80 Changes
+
+* Enabled Dynamic ODT in the DDR Retention Case.
+* Allow Flush Cache with End Address of 0xffffffff.
+* Revert the fixes to allow building with gcc 5.x, those changes break
+  building with 4.x.
+
+## U-Boot 5.8.1.79 Changes
+
+* Fixes to allow building with gcc 5.x.
+
+## U-Boot 5.8.1.78 Changes
+
+* Revert the previous change to run LSM uncached.  Instead, clear the
+  HN-I errors before jumping to Linux.
+* Update the ssp driver transfer function to avoid a failure that is
+  still under investigation.
+
+## U-Boot 5.8.1.77 Changes
+
+* SPL Linker map updates.
+	* The page table was overlapping the BSS.
+	* Available LSM was wrong based on the stack pointer.
+
+## U-Boot 5.8.1.76 Changes
+
+* In the MMU, make LSM uncached in the SPL.
+* Clean up printf() formatting in system memory initialization.
+
 ## U-Boot 5.8.1.75 Changes
 
 * Update SMEM initialization to set the SRT bit in the DRAM MR2

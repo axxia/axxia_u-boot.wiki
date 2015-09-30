@@ -78,12 +78,17 @@ make <board type>_config
 make
 ```
 
-Where <board type> is either axxia-55xx-sim, axxia-55xx-emu, or axxia-55xx.
+Where <board type> is either axxia-55xx-sim-mmc,
+axxia-55xx-sim-virtio, axxia-55xx-emu, or axxia-55xx.
 
 u-boot.bin or u-boot.img is U-Boot.
 spl/u-boot-spl.bin is the SPL.
 
 Note that if the redundant boot feature is enabled, u-boot.img is required.
+
+A version string can be added with AXXIA\_VERSION=<string>.  For
+example, in a clone of the git repository, AXXIA\_VERSION="`git
+describe --dirty`" will display the tag and any further changes.
 
 # Updating the SPL and U-Boot
 
