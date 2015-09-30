@@ -1,5 +1,9 @@
 # Changes in the axxia-dev Branch
 
+## U-Boot 6.8.1.27 Changes
+
+* Updated secure and redundant boot support.
+
 ## U-Boot 6.8.1.26 Changes
 
 * Add SBB support to SPL and U-Boot on X9 and XLF.
