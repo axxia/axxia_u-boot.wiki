@@ -1,5 +1,9 @@
 # Changes in the lsi-v2013.01.01 Branch
 
+## U-Boot 5.8.1.81 Changes
+
+* Add a watchdog reset while running the MBIST.
+
 ## U-Boot 5.8.1.80 Changes
 
 * Enabled Dynamic ODT in the DDR Retention Case.
