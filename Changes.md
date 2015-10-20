@@ -1,5 +1,10 @@
 # Changes in the axxia-dev Branch
 
+## U-Boot 6.8.1.28 Changes
+
+* Only use SSP DMA when the address and length are multiples of 4.
+* Attempt to read the U-Boot environment in XLF simulation.
+
 ## U-Boot 6.8.1.27 Changes
 
 * Updated secure and redundant boot support.
