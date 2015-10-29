@@ -1,8 +1,22 @@
 # Changes in the lsi-v2013.01.01 Branch
 
+## U-Boot 5.8.1.84 Changes
+
+* Add a define to select which method of redundancy gets used when
+  updating the parameters.
+
+## U-Boot 5.8.1.83 Changes
+
+* Update the unused parameters to avoid corrupting the parameters in use.
+* Indicate write errors, if they occur, when updating the parameters.
+
+## U-Boot 5.8.1.82 Changes
+
+* Only update the DDR settings in the parameters once, not every boot.
+
 ## U-Boot 5.8.1.81 Changes
 
-* Add a watchdog reset while running the MBIST.
+* Add a watchdog update while running the MBIST.
 
 ## U-Boot 5.8.1.80 Changes
 
