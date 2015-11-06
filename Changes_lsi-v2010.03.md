@@ -1,5 +1,14 @@
 # Changes in the lsi-v2010.03 Branch
 
+## U-Boot 4.8.1.106 Changes
+
+* Enabled Dynamic ODT in the DDR Retention Case.
+
+## U-Boot 4.8.1.105 Changes
+
+* Work with gcc 5.2 by adding the option '-fgnu89-inline' to CFLAGS
+  when it is available.
+
 ## U-Boot 4.8.1.104 Changes
 
 * Set chipType in cmem-version correctly on 3500.
