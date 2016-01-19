@@ -1,5 +1,12 @@
 # Changes in the lsi-v2013.01.01 Branch
 
+## U-Boot 5.8.1.85 Changes
+
+* When using EIOA to boot, 'macspeed=auto' now works for GMAC ports.
+* Allow builds with either gcc 4 or gcc 5.
+* Outer cache functions are now written in assembler so they don't use
+  the stack.
+
 ## U-Boot 5.8.1.84 Changes
 
 * Add a define to select which method of redundancy gets used when
