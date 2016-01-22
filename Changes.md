@@ -1,5 +1,18 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.8
+
+* Use the correct physical address for GPIO on 5600.
+
+## u-boot_v2015.10_axxia_1.7
+
+* Update the SPI driver so that the new DMA functionality doesn't
+  break the sspi command.
+* Remove the 5500 EIOA driver.
+* For PCIe SerDes configuration, disable LTSSM enable before releasing
+  the PEI0 from reset.
+* Fix axi2ser addressing for 5600 and Lionfish.
+
 ## u-boot_v2015.10_axxia_1.6
 
 * Update system memory init code to match the latest from the RTE.
