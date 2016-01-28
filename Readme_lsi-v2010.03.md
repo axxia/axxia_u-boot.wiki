@@ -19,8 +19,8 @@ and allow an operating system to be loaded.
 Clone the LSI Axxia U-Boot repository as follows.
 
 ```text
-$ git clone https://github.com/lsigithub/lsi\_axxia\_uboot\_public.git
-$ cd lsi_axxia\_uboot\_public
+$ git clone https://github.com/axxia/axxia_u-boot.git
+$ cd axxia_u-boot
 $ git checkout --track -b lsi-v2010.03 origin/lsi-v2010.03
 ```
 

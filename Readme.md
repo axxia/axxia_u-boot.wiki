@@ -32,8 +32,8 @@ point to the tools sysroot for arm if required by the tools.  ARCH
 should be set to arm64.
 
 The secure moniotor from the Axxia ARM trusted firmware repository
-(https://github.com/lsigithub/arm-trusted-firmware_public.git) is
-required.  To build it, see the wiki for that repository.
+(https://github.com/axxia/arm-trusted-firmware.git) is required.  To
+build it, see the wiki for that repository.
 
 ## A Clone of the Axxia U-Boot Repository
 
@@ -41,8 +41,8 @@ To get a local copy of the Axxia U-Boot source tree, do the following.
 Use the axxia-dev branch.
 
 ```text
-$ git clone https://github.com/lsigithub/lsi_axxia_uboot_public.git
-$ cd lsi_axxia_uboot_public
+$ git clone https://github.com/axxia/axxia_u-boot.git
+$ cd axxia_u-boot
 $ git checkout --track -b axxia-dev origin/axxia-dev
 ```
 
@@ -102,13 +102,14 @@ Where <board type> is one of the following.
       * axc6700_emu
       * axc6700
 
-Copy bl31.o (created above) to the spl directory.
+Copy bl31.o (created above) to the spl directory. Note that you may
+have to create the spl directory.
 
 ```text
 $ make
 $ ./tools/mkimage -A arm64 -T firmware -C none -a 0 -e 0x00027001 -n XLOADER \
     -d spl/u-boot-spl.bin spl/u-boot-spl.img
-$ ./tools/mkimage -A arm64 -T firmware -C none -a 0 -e 0x00027001 -n XLOADER \
+$ ./tools/mkimage -A arm64 -T firmware -C none -a 0 -e 0 -n XLOADER \
     -d u-boot.bin u-boot.img
 ```
 
@@ -159,7 +160,7 @@ host, or a JTAG debugger.
 # Booting a Linux Image
 
 Use the build instructions at
-[https://github.com/lsigithub/linux_public/wiki].
+[https://github.com/axxia/axxia_yocto_linux_4.1/wiki].
 
 Put linux.fit, from the above, in memory at the load address.  In
 simulation, linux.fit should only contain the Linux kernel.  For

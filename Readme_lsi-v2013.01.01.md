@@ -30,8 +30,8 @@ point to the tools sysroot for arm.  ARCH should be set to arm.
 To get a local copy of the LSI U-Boot source tree, do the following.
 
 ```text
-$ git clone https://github.com/lsigithub/lsi_axxia_uboot_public.git
-$ cd lsi_axxia_uboot_public
+$ git clone https://github.com/axxia/axxia_u-boot.git
+$ cd axxia_u-boot
 $ git checkout --track -b lsi-v2013.01.01 origin/lsi-v2013.01.01
 ```
 
@@ -165,7 +165,7 @@ update the SPL and U-Boot as described above.
 
 Creating a Linux image is described in the lsi\_axxia\_yocto\_public
 wiki, "Non-Yocto Build Instructions"
-[https://github.com/lsigithub/lsi_axxia_yocto_public/wiki/NonYoctoBuildInstructions].
+[https://github.com/axxia/lsi_axxia_yocto_public/wiki/NonYoctoBuildInstructions].
 
 linux.fit from the above will have to be placed in memory at the load
 address.  In this case, 0x04000000.  This can be accomplished using

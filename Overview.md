@@ -9,7 +9,7 @@ versions of U-Boot are used for different targets as follows.
 
 ## Branches
 
-The master branch is a duplicate of the mater branch in the U-Boot
+The master branch is a duplicate of the master branch in the U-Boot
 repository at http://git.denx.de/u-boot.git.
 
 * For 3000, use the lsi-v2010.03 branch.
