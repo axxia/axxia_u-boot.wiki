@@ -1,5 +1,57 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.13
+
+* Fix the "Allow simulation to run if there is no parameter file"
+  commit so that it doesn't break booting in emulation.
+* Update the "Make the redundant parameter method optional" patch
+  based on the above.
+* Update the NEMAC driver to establish a link before attempting dhcp.
+
+## u-boot_v2015.10_axxia_1.12
+
+* Write the expected values to the non-standard USB3 PHY.  After a
+  chip or system reset, these registers contain 0.  The values
+  recommended in the PHY databook are used, but can be changed in the
+  target header files (include/configs/axm5600.h and
+  include/configs/axc6700.h).
+* Instead of just a soft reset of the USB controller, do a full soft
+  reset, includeing the PHY.
+* Adjust the watchdog timeout for emulation.
+* Remove watchdog reset in udelay().
+* Update the PL022 driver to fix a problem reproduced on a few boards.
+* Add watchdog resets during MBIST.
+* Make the redundant parameter method optional.
+
+## u-boot_v2015.10_axxia_1.11
+
+* Allow simulation to run if there is no parameter file for backwards
+  compatibility.
+* Add a bit in the parameters to specify the new SPL ECC memory test.
+
+## u-boot_v2015.10_axxia_1.10
+
+* Add a version of the SPL mtest that toggles all address and data
+  lines.
+
+## u-boot_v2015.10_axxia_1.9
+
+* Add a diagnostic framework to the SPL.  If enabled, a test can be
+  added to the SPL and optionally activated by pressing a key when
+  prompted; just after system memory has been initialized, but before
+  it is used.  To enable the test, define
+  CONFIG_AXXIA_SPL_DIAGNOSTICS.
+* Watchdog support, and the watchdog is enabled by default but
+  disabled before starting the OS.  The watchdog can be made permanent
+  by defining MAKE_WATCHDOG_PERMANENT and left on by defining
+  LEAVE_WATCHDOG_ON.
+* Adjust defined frequencies in simulation to match wall clock time.
+* Add memory tests to the SPL, including the BIST.
+* Updated the memory initialization code to match the latest in the
+  RTE.
+* Add support for AVS.  This is only a framework -- how to determine
+  the voltage, and how to set it, has not been defined.
+
 ## u-boot_v2015.10_axxia_1.8
 
 * Use the correct physical address for GPIO on 5600.
