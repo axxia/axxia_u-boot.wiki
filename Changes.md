@@ -1,5 +1,19 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.15
+
+* Use the global DDR retention bit.
+* Restrict the amount of memory U-Boot uses.  To change the amount,
+  change CONFIG_MAX_MEM_MAPPED in include/configs/axxia.h.
+* Set the correct TTYPE values for NCPv3 (Lionfish).
+* Make sure the parameters don't get read multiple times in U-Boot.
+
+## u-boot_v2015.10_axxia_1.14
+
+* Support PLL initialization of 5600.  This includes updating the use
+  of the system counter, and allowing simulation to boot with no
+  parameter file.
+
 ## u-boot_v2015.10_axxia_1.13
 
 * Fix the "Allow simulation to run if there is no parameter file"
