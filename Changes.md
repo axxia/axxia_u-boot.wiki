@@ -1,5 +1,21 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.18
+
+* Update the amount of system memory in the device tree for Linux
+  based on the parameter file.
+* Correct the counter frequency values used in emulation.
+
+## u-boot_v2015.10_axxia_1.17
+
+* Fix axm5600 build failure.
+
+## u-boot_v2015.10_axxia_1.16
+
+* USB workaround for PHY issues.
+* Use 64 bit data types for SPL memory test.
+* Update the AVS code for all targets except emulation.
+
 ## u-boot_v2015.10_axxia_1.15
 
 * Use the global DDR retention bit.
