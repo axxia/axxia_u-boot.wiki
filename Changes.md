@@ -1,5 +1,13 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.19
+
+* Remove debug print statements.
+* Changes for ARM errata 833469 and 834769 (CCN-504).  When flushing
+  the L3 cache, switcth the state to OFF and then to FULL instead of
+  to SFONLY and then to FULL.
+* Set the default boot delay to 0 in simulation.
+
 ## u-boot_v2015.10_axxia_1.18
 
 * Update the amount of system memory in the device tree for Linux
