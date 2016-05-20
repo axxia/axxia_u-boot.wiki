@@ -1,5 +1,18 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.21
+
+* Update hardware watchdog handling.
+  * Have the watchdog cause a chip reset by default.
+  * Add a compile time option to use a system reset.
+* After a SPI write using DMA, clear the receive buffer.
+
+## u-boot_v2015.10_axxia_1.20
+
+* Pass target, platform, and options to the SPL.
+* Update to the latest system memory initialization.
+* Lock L3 cache lines on XLf/6700 based on the parameter file.
+
 ## u-boot_v2015.10_axxia_1.19
 
 * Remove debug print statements.
