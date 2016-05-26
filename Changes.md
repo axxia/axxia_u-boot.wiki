@@ -1,5 +1,17 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.22
+
+* Support the Victoria 5600 development board.  There are some
+  limitations.
+  * Memory initialization changed during board bring up and no longer
+    works in simulation.
+  * The 6700 targets no longer boot.
+* Add a function, jtag_jump_to_monitor(), that allows booting a board
+  with no external host when flash has not been programmed.
+* Add support for the latest S25FL128S Spansion serial flash devices
+  with modified JEDEC.
+
 ## u-boot_v2015.10_axxia_1.21
 
 * Update hardware watchdog handling.

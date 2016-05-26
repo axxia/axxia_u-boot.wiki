@@ -107,11 +107,18 @@ have to create the spl directory.
 
 ```text
 $ make
-$ ./tools/mkimage -A arm64 -T firmware -C none -a 0 -e 0x00027001 -n XLOADER \
+$ ./tools/mkimage -A arm64 -T firmware -C none -a 0 -e 0 -n XLOADER \
     -d spl/u-boot-spl.bin spl/u-boot-spl.img
 $ ./tools/mkimage -A arm64 -T firmware -C none -a 0 -e 0 -n XLOADER \
     -d u-boot.bin u-boot.img
 ```
+
+To use the SSP DMA feature in the boot rom, change the -e 0 option
+above when creating u-boot-spl.img as follows.  Do not change any
+options when creating u-boot.img.
+
+   * For emulation, -e 0x00027001.
+   * For simulation or the hardware, -e 0x00327001.
 
 u-boot.bin or u-boot.img is U-Boot. spl/u-boot-spl.img or
 spl/u-boot-spl.bin is the SPL.
