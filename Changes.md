@@ -1,5 +1,25 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.24
+
+* System memory and ELM initialization updates.
+* Fix compile error in reset code when the watchdog has not been
+  enabled.
+
+## u-boot_v2015.10_axxia_1.23
+
+* Update the L3 lock code for 6700 based on RTE changes.
+* SPL diagnostic code cleanup, consume unused characters.
+* Enable PCI commands on 5600 hardware.
+* Handle the 'disable reset' bit in the global parameters.
+* Merge in the RTE ELM code.
+* Clean up the watchdog code to calculate time correctly
+  and allow the timeout count to be reset after initialization.
+  This is needed after the PLLs/clocks have been initialized.
+* Support BIST and memory range testing on 5600 hardware.
+* Add code support to bring up systems with no external host
+  using the debugger.
+
 ## u-boot_v2015.10_axxia_1.22
 
 * Support the Victoria 5600 development board.  There are some
