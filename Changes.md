@@ -1,5 +1,26 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.27
+
+* Memory and ELM init updates.
+* Add command access to the NCR.
+* Only renegotiate the Ethernet link when necessary.
+
+## u-boot_v2015.10_axxia_1.26
+
+* Only try to enumerate using PEI0 if PCI RC is enabled.
+
+## u-boot_v2015.10_axxia_1.25
+
+* Only change the MDIO clock output state on hardware.
+* Use memory that doesn't get over written when passing parameters
+  from the SPL to the monitor.
+* Avoid potential overflow in sysmem size calculation.
+* Write additional USB PHY registers.
+* Fix an endianness problem when doing apb2ser accesses.
+* Use the correct pointer type during NCA accesses.
+* PCI updates to get the serdes setting right and links working.
+
 ## u-boot_v2015.10_axxia_1.24
 
 * System memory and ELM initialization updates.
