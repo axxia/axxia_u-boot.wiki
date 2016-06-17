@@ -1,5 +1,24 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.30
+
+* Revert the change to USB AXI transactions... make them cached again.
+
+## u-boot_v2015.10_axxia_1.29
+
+* Make the USB controller AXI transactions uncached.  This should not
+  be necessary, and is under investigation.
+* Add the peripheral clock frequency and the baud rate to the
+  parameters passed from the SPL to the monitor.
+* Change the USB controller interrupt configuration to level.
+
+## u-boot_v2015.10_axxia_1.28
+
+* Update the PEI device tree updates.  Disable PEIs that are not
+  enabled in the parameter file.
+* Cleanup the PCI driver.  Especially, only try to enumerate PEIs that
+  are enabled, and meant to be a root complex.
+
 ## u-boot_v2015.10_axxia_1.27
 
 * Memory and ELM init updates.
