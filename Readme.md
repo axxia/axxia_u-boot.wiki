@@ -1,18 +1,17 @@
-# Overview
+# Overview for Axxia 5600 and Axxia 6700
 
 Axxia Systems use a 3 stage boot process to initialize the system and
 allow an operating system to be loaded.
 
 1. The first stage is part of the asic and loads the Secondary Program
    Loader (SPL) into the asic's local memory.  If the secure boot
-   feature is available, it will optionally verify and decrypt the SPL
+   feature is enabled, it will verify and optionally decrypt the SPL
    before transferring control to it.  If the redundant boot feature
-   is enabled (not available on 5500), the SPL image to load will be
-   selected based on the sequence number of the available images and
-   the cause of the last reset.  As the first stage is not based on
-   U-Boot, and cannnot be modified, it is not discussed here.  In the
-   X9 or XLF simulation environment, a binary of the bootrom will be
-   provided.
+   is enabled, the SPL image to load will be selected based on the
+   sequence number of the available images and the cause of the last
+   reset.  As the first stage is not based on U-Boot, and cannnot be
+   modified, it is not discussed here.  In the 5600 or 6700 simulation
+   environment, a binary of the bootrom will be provided.
 
 2. After control is transferred to the SPL, system memory is
    initialized and U-Boot is loaded into system memory.
@@ -69,7 +68,6 @@ $ git tag | egrep 'axxia'
 To list commits.
 
 ```text
-
 $ git log
 ```
 
@@ -102,8 +100,9 @@ Where <board type> is one of the following.
       * axc6700_emu
       * axc6700
 
-Copy bl31.o (created above) to the spl directory. Note that you may
-have to create the spl directory.
+Copy bl31.o (as described above, see the Readme section of the Axxia
+ATF wiki at https://github.com/axxia/axxia_atf/wiki) to the spl
+directory. Note that you may have to create the spl directory.
 
 ```text
 $ make
@@ -118,10 +117,9 @@ above when creating u-boot-spl.img as follows.  Do not change any
 options when creating u-boot.img.
 
    * For emulation, -e 0x00027001.
-   * For simulation or the hardware, -e 0x00327001.
+   * For simulation or the hardware, -e 0x00197001.
 
-u-boot.bin or u-boot.img is U-Boot. spl/u-boot-spl.img or
-spl/u-boot-spl.bin is the SPL.
+u-boot.img is U-Boot. spl/u-boot-spl.img is the SPL.
 
 # Updating the SPL and U-Boot
 
@@ -164,6 +162,17 @@ host, or a JTAG debugger.
 
 ### Using a Debugger
 
+A script for DS-5 is avaialable to boot a system with no external host
+and nothing written to flash.  To use it, clone the Axxia errata
+repository at https://github.com/axxia/axxia_errata.git and use the
+associated wiki, to do the following.
+
+* Add configuration databases to DS-5 for 5600.
+* Import the script at <clone of Axxia errata>/ds5/scripts/axm56xx_bringup.ds.
+* Follow the comments in the script to boot U-Boot on the target.
+* Use U-Boot, as described above and in the script comments, to write
+  the SPL, parameters, and U-Boot to serial flash.
+
 # Booting a Linux Image
 
 Use the build instructions at
@@ -176,7 +185,7 @@ the device tree.  In simulation, copy the device tree binary to the
 simulation directory.
 
 In emulation or hardware, this can be accomplished using the network,
-a copy from serial flash, etc.
+a copy from serial flash, usb, etc.
 
 Once linux.fit is in memory, "bootm $(loadaddr)" will start Linux.
 
@@ -226,15 +235,16 @@ Following is an example U-Boot environment that is used by LSI to
 verify U-Boot releases.
 
 ```text
-setenv ad_value 0x61
-setenv baudrate 115200
-setenv bootargs root=/dev/nfs rw mem=1024M console=ttyAMA0 ip=dhcp
-setenv bootcmd dhcp ; bootm
+setenv baudrate 9600
+setenv bootargs root=/dev/nfs rw mem=2G console=ttyAMA0 ip=dhcp
+setenv bootcmd setenv autoload ; dhcp ; bootm
 setenv bootdelay 5
-setenv bootm_high 0x20000000
-setenv bootm_low 0x10000000
-setenv ethact LSI_NEMAC
+setenv ethact NEMAC
 setenv ethaddr <board's MAC address>
-setenv fdt_high 0xffffffff
+fdt_high=0x20000000
+initrd_high=0x20000000
 setenv loadaddr 4000000
+stderr=serial
+stdin=serial
+stdout=serial
 ```
