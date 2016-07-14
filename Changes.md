@@ -1,5 +1,29 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.33
+
+* Add the option to let Linux initialize the PEI.
+* Fix a number of programming errors in the PEI initialization code.
+* Change the sequence of watchdog initialization when the watchdog
+  is expected to be permanent.
+* Updated the voltage settings for 5600 (min, safe, and max).
+* Updated CMEM initialization based on RTE changes; based bank_diff on
+  the device width instead of assuming x8.
+* Update memory initialization to support DDR retention reset.
+* Increase the maximum transfer length for USB XHCI.
+
+## u-boot_v2015.10_axxia_1.32
+
+* Update the watchdog before switching to U-Boot.
+
+## u-boot_v2015.10_axxia_1.31
+
+* Add the ability to disable USB3.  To enable, 'setenv disable_usb3 true'.
+* Increate the BIST timeout.
+* Memory initialization updates.  Use the dm_masking parameter instead
+  of assuming a value of 1.
+* Correct the CNTFRQ_EL0 setting.
+
 ## u-boot_v2015.10_axxia_1.30
 
 * Revert the change to USB AXI transactions... make them cached again.
