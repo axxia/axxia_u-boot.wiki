@@ -1,5 +1,18 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.35
+
+* If PEI_SETUP_IN_LINUX is defined in include/configs/axm5600.h, skip
+  PEIn setup and PCI enumeration.
+
+## u-boot_v2015.10_axxia_1.34
+
+* Change the GEN3 EQ control value for PEIn on 5600.
+* Secure Boot Changes.
+  * Flush the L3 cache after decryption.
+  * Handle removing the header correctly after verification.
+* Skip reading the PCIe 'global_0' register in simulation.
+
 ## u-boot_v2015.10_axxia_1.33
 
 * Add the option to let Linux initialize the PEI.

@@ -31,7 +31,7 @@ point to the tools sysroot for arm if required by the tools.  ARCH
 should be set to arm64.
 
 The secure moniotor from the Axxia ARM trusted firmware repository
-(https://github.com/axxia/arm-trusted-firmware.git) is required.  To
+(https://github.com/axxia/axxia_atf_private.git) is required.  To
 build it, see the wiki for that repository.
 
 ## A Clone of the Axxia U-Boot Repository
