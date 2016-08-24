@@ -1,5 +1,13 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.36
+
+* Update the voltages (minimum, safe, and maximum) for all targets.
+* Always add the PEI control value to the device tree, and indicate
+  whether or not the PEIs have been initialized.
+* Update the PEI initialization code based on SRIO testing.
+* Update sysmem initialization, it now works with one interface.
+
 ## u-boot_v2015.10_axxia_1.35
 
 * If PEI_SETUP_IN_LINUX is defined in include/configs/axm5600.h, skip
