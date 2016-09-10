@@ -1,5 +1,9 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.37
+
+* USB3 support.
+
 ## u-boot_v2015.10_axxia_1.36
 
 * Update the voltages (minimum, safe, and maximum) for all targets.
