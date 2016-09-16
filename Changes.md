@@ -1,5 +1,9 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.38
+
+* When there is a network failure, re-initialize.
+
 ## u-boot_v2015.10_axxia_1.37
 
 * USB3 support.
