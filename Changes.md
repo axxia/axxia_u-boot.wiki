@@ -1,5 +1,16 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.39
+
+* Updates to the "Run in Syscache" feature.  Works on 5600 but not 6700.
+* Update the memory initialization code to match the latest RTE.
+* Update parameters for 6700.
+* Add USB support for 6700.
+* Update TZC setting for 6700 to allow networking in internal boot mode.
+* Add a work around for a JTAG debug issue on 6700.
+* PLL initialization for 6700.
+* Clean up the I2C driver.
+
 ## u-boot_v2015.10_axxia_1.38
 
 * When there is a network failure, re-initialize.
