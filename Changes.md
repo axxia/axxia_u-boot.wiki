@@ -1,5 +1,15 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.40
+
+* Add a check for memory errors after running the range tests.
+* Update the NEMAC driver.
+  * Make the transfer length a multiple of 64 bytes.  The hardware
+    requires this, but will only transfer the number of bytes specified
+    in the pdu length.
+  * Add a memory barrier after updating the descriptor, but before
+    incrementing the head pointer to start the transmission.
+
 ## u-boot_v2015.10_axxia_1.39
 
 * Updates to the "Run in Syscache" feature.  Works on 5600 but not 6700.
