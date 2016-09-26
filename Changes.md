@@ -1,5 +1,14 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.41
+
+* Update memory initialization code to match the RTE.
+* "The Work Around Text"
+* Update the NEMAC driver.
+  * Add memory barriers after updating descriptors, but before
+    updating the head or tail pointer, in all cases.
+  * Change the DMA options to force ordering and disable pre-aligning.
+
 ## u-boot_v2015.10_axxia_1.40
 
 * Add a check for memory errors after running the range tests.
