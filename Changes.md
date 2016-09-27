@@ -3,7 +3,8 @@
 ## u-boot_v2015.10_axxia_1.41
 
 * Update memory initialization code to match the RTE.
-* "The Work Around Text"
+* For robustness, reboot chip in quiet post power-up electrical
+  environment.
 * Update the NEMAC driver.
   * Add memory barriers after updating descriptors, but before
     updating the head or tail pointer, in all cases.
