@@ -1,5 +1,12 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.42
+
+* The NEMAC DMA engine does not, in all cases, keep unaligned packets
+  in order.  To keep this from happening, set the rd_iss bit to 1 in
+  the nemdma_asib_fn_mode register.  Setting this bits forces reads to
+  be done sequentially.
+
 ## u-boot_v2015.10_axxia_1.41
 
 * Update memory initialization code to match the RTE.
