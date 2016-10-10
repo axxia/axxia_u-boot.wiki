@@ -1,5 +1,16 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.43
+
+* Add support for STMICRO serial flash devices.
+* Add GPIO support for 6700.
+* Set NCAP TTYPEs for all clusters on 6700.
+* Updates to SYSCACHE_ONLY_MODE.
+  * Execute setup_security() to enable GPDMA use in externel boot mode.
+  * RNI override work around for CCN access on 6700.
+  * Cleanup while conditions and alignment in GPDMA driver.
+  * Define SYSCACHE_ONLY_MODE in config files.
+
 ## u-boot_v2015.10_axxia_1.42
 
 * The NEMAC DMA engine does not, in all cases, keep unaligned packets
