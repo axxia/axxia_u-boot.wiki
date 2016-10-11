@@ -1,5 +1,22 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.44
+
+* Update the robustness commit added in 1.41 below.  In simulation,
+  the SPI controller does not get reset during a chip reset.  The
+  bootrom assumes that the SPI controller has just been reset.  This
+  commit cleans up the SPI controller before issuing the chip reset.
+* Allow the CNTFRQ_EL0 setting to be over-ridden.  In simulation, the
+  expected counter frequency does not match the hardware frequency.
+  To change the setting, create a U-Boot environment variable called
+  cntfrq_override with a value in Hz.
+* Revert a change introduced in 1.12.  The original change was
+  intended to catch errors reading corrupted USB file systems.  The
+  problem is that U-Boot drivers assume the watchdog gets reset when
+  sleeping.  If the original problem is still a concern, another
+  approach needs to be taken.
+* Correct the return code from the low level L3 cache flush code.
+
 ## u-boot_v2015.10_axxia_1.43
 
 * Add support for STMICRO serial flash devices.
