@@ -1,5 +1,14 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.46
+
+* Add a command for external memory MPR.
+* Update to the latest sysmem initialization code.
+
+## u-boot_v2015.10_axxia_1.45
+
+* Enable PEI initialization and PCI on 6700.
+
 ## u-boot_v2015.10_axxia_1.44
 
 * Update the robustness commit added in 1.41 below.  In simulation,
@@ -65,6 +74,8 @@
 * Add a work around for a JTAG debug issue on 6700.
 * PLL initialization for 6700.
 * Clean up the I2C driver.
+* Switch the polarity of 'coresight_ap_deviceen'.  This is requred for
+  JTAG debuggers to work.
 
 ## u-boot_v2015.10_axxia_1.38
 
