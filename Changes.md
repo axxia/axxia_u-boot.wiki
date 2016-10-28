@@ -1,5 +1,26 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.49
+
+* Update the minimum and maximum voltages for 5600.
+
+## u-boot_v2015.10_axxia_1.48
+
+* Backport a patch to avoid infinite loops when attempting to read
+  corrupted ext4 file systems.
+* Update CMEM DDR initialization code to happen before SMEM init and
+  to set the scratch register expected by the RTE.
+* Add AVS support.  This only adds the ability to calculate the
+  voltage based on the fuses.  As characterization is still underway,
+  this will need to be updated.
+
+## u-boot_v2015.10_axxia_1.47
+
+* Set the frequency of the peripheral clock in the Linux device tree.
+* Use the correct upper address mask in the PCIe controller.
+* Call the Dickens initialization code independent of system memory
+  initialization during a DDR retention reset.
+
 ## u-boot_v2015.10_axxia_1.46
 
 * Add a command for external memory MPR.
