@@ -1,5 +1,15 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.50
+
+* Add NCR access support for 0x115.n with n != 0.
+* Fix range check and return code error in gpio driver.
+* Update the Min/Max voltages based on review of AVS code.
+* Add SATA and SRIO to the DTS updates before booting Linux.
+* Display PEI configuration descriptions.
+* Add a retry count to the I2C driver when polling for command
+  completion.
+
 ## u-boot_v2015.10_axxia_1.49
 
 * Update the minimum and maximum voltages for 5600.
