@@ -1,5 +1,16 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.51
+
+* Support for BIST of CMEM (when U-Boot initializes CMEM).
+* Enable control register clocks before 0x115.n with n != 0 accesses.
+* Add delay before enabling USB power on 5600 (required for some USB
+  devices).
+* Update the USB work arounds for 5600 and 6700.
+* Support mdio bus 1 on 6700.
+* Update PEI0, PEI1, and PEI2 setup to support additional
+  configurations.
+
 ## u-boot_v2015.10_axxia_1.50
 
 * Add NCR access support for 0x115.n with n != 0.
