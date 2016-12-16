@@ -1,5 +1,15 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.52
+
+* Revert "Update PEI0, PEI1, and PEI2 setup...", as it breaks existing
+  functionality in some cases.
+* BIST cleanup (CMEM and SMEM).  Handle clearing the GO bit correctly
+  and clean up the console output.
+* Fix a defect in the AVS code; the bin (slow, medium, or fast) was
+  determined incorrectly.
+* Resolve a compiler warning in the Axxia SPI driver when using gcc 5.
+
 ## u-boot_v2015.10_axxia_1.51
 
 * Support for BIST of CMEM (when U-Boot initializes CMEM).
