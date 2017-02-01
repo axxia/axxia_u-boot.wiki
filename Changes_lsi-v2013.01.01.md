@@ -1,5 +1,22 @@
 # Changes in the lsi-v2013.01.01 Branch
 
+## U-Boot 5.8.1.87 Changes
+
+* Revert "Changes for ARM errata 833469 and 834769 (CCN-504)".
+* Update the default peripheral memory access settings.
+* Backport a patch to avoid infinite loops when attempting to read
+  corrupted ext4 file systems.
+* Revert the commit included in 5.8.1.73 that eliminated the watchdog
+  reset call in udelay().  This was originally included to handle the
+  corrupt ext4 file system problem now solved by the backport
+  mentioned above.
+
+## U-Boot 5.8.1.86 Changes
+
+* Changes for ARM errata 833469 and 834769 (CCN-504).  When flushing
+  the L3 cache, switcth the state to OFF and then to FULL instead of
+  to SFONLY and then to FULL.
+
 ## U-Boot 5.8.1.85 Changes
 
 * When using EIOA to boot, 'macspeed=auto' now works for GMAC ports.
