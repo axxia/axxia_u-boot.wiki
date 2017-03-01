@@ -1,5 +1,24 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.55
+
+* New PCIe/sRIO parameter updates.
+  * Make EnableVBoost per lane instead of per serdes, and update the
+    parameters passed to Linux in the device tree to match.
+  * Update the SerDes configuration based on the parameters.
+
+## u-boot_v2015.10_axxia_1.54
+
+* Set up the NRCP clock correctly.
+* Configure the system counter to run at 256 MHz on 6700.
+* Update the parameter file to include the new PCIe/sRIO parameters.
+* Fix the SerDes e12 register access.
+
+## u-boot_v2015.10_axxia_1.53
+
+* Support timer 7 in the U-Boot watchdog code.
+* Support GCC 6.
+
 ## u-boot_v2015.10_axxia_1.52
 
 * Revert "Update PEI0, PEI1, and PEI2 setup...", as it breaks existing
