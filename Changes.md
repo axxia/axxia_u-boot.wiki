@@ -1,5 +1,27 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.57
+
+* Fix APB2SER E12 (SerDes) access on 6700.
+* Update PEI/PCIe/sRIO setup.
+  * Verify that the control value in the parameter file is correct,
+    and require version 2 of the PCIe/sRIO parameters.
+  * Remove all SATA related code.
+  * Fix problems with 1.56 found during testing.
+* Disable the PCIe link work around, added in 1.56, on 6700.
+* Handle the new PCIe coefficients on 6700.
+* Update the NEMAC driver to restart when there is a TX timeout.
+* Note that the axxia-dev branch has been recreated in 1.57 to clean
+  up the commit log. The axxia-dev branch will need to be recreated to
+  be correct, or the repository recloned.
+
+## u-boot_v2015.10_axxia_1.56
+
+* Update SerDes clock enable for 5600.
+* Add a work around a problem observed when establishing a PCIe link
+  as root complex.
+* An enhanced update for generalized PEIn setup.
+
 ## u-boot_v2015.10_axxia_1.55
 
 * New PCIe/sRIO parameter updates.

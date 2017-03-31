@@ -16,6 +16,21 @@ repository at http://git.denx.de/u-boot.git.
 * For 5500, use the lsi-v2013.01.01 branch.
 * For 5600 and 6700, use the axxia-dev branch.
 
+Occasionally, some of the branches get renamed or recreated to clean
+up the commit history.  This makes it impossible to update clones.
+When this happens, existing clones can no longer be used.  An attempt
+is made to communicate this, but because there is no connection
+between clones and the repository, it is not possible to be sure
+everyone gets notified.  If 'git pull' fails, try a fresh clone.
+
+For 5600 and 6700 releases through u-boot_v2015.10_axxia_1.56, use
+
+    axxia-dev_u-boot_v2015.10_axxia_1.56
+
+After that, use
+
+    axxia-dev
+
 ## Further Information
 
 For each branch, there are separate readme and changes documents.  See
