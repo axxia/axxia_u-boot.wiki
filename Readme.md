@@ -248,3 +248,43 @@ stderr=serial
 stdin=serial
 stdout=serial
 ```
+
+## Using EIOA as a Network Interface
+
+U-Boot can use Ethernet ports in EIOA for network connectivity. GMAC
+0-4 and 16-18 can be used as follows.
+
+### U-boot Environment
+
+U-boot environment to setup gmac18 to 1G.
+
+```text
+setenv ethact LSI_EIOA
+setenv eioaport gmac4
+setenv macspeed 1G
+setenv phymedia copper
+```
+
+### Possible Values
+#### eioaport
+
+```text
+gmac[0-4,16-18].
+```
+
+#### macspeed
+
+```text
+1G.
+```
+
+#### phymedia
+
+```text
+copper
+```
+#### phy_address
+
+```text
+Value of phy address when phymedia is copper.
+```

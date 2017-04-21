@@ -1,5 +1,11 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.58
+
+* Add the ability to use the data path as a network interface on 5600.
+  This is the "netboot" feature, formerly know as "in band boot" or
+  "eioa boot".  An overview is available in Readme.md/Readme.pdf.
+
 ## u-boot_v2015.10_axxia_1.57
 
 * Fix APB2SER E12 (SerDes) access on 6700.
