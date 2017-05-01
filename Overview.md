@@ -27,6 +27,11 @@ For 5600 and 6700 releases through u-boot_v2015.10_axxia_1.56, use
 
     axxia-dev_u-boot_v2015.10_axxia_1.56
 
+For releases after u-boot_v2015.10_axxia_1.56 through
+u-boot_v2015.10_axxia_1.58, use
+
+    axxia-dev_u-boot_v2015.10_axxia_1.58
+
 After that, use
 
     axxia-dev

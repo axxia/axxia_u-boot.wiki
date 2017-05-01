@@ -1,5 +1,22 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.61
+
+* Correct the mapping between clusters and QoS registers (6700).
+
+## u-boot_v2015.10_axxia_1.60
+
+* Support setting QoS values for the A53 clusters (6700) with U-Boot
+  environments. The value in 'cluster_N_qos' will be written to the
+  cluster N QoS register.
+* Further clean up of the 'sbb' command.
+
+## u-boot_v2015.10_axxia_1.59
+
+* Fix problems with the 'gpio' command.
+* Fix problems with the 'sbb verify' command.
+* Report when USB over current is detected.
+
 ## u-boot_v2015.10_axxia_1.58
 
 * Add the ability to use the data path as a network interface on 5600.
