@@ -229,6 +229,13 @@ Finally, there is the U-Boot environment.  Note that once "baudrate"
 is set, it cannot be deleted.  If "baudrate" is set, U-Boot will use
 that value once the environment is available.
 
+### QoS Control Settings (6700 Only)
+
+On 6700, the QoS control registers for the A53 clusters can be
+controlled by setting the following environment
+variables. 'cluster_0_qos', 'cluster_1_qos', etc.  The valid bits are
+0xf007f, as described in the register documentation.
+
 ### A Sample U-Boot Environment
 
 Following is an example U-Boot environment that is used by LSI to
