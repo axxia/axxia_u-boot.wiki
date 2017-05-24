@@ -1,5 +1,27 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.65
+
+* Update PEI coefficient setting.  Match the parameter file's ordering
+  of serdes and then lane instead of the origina U-Boot idea of simply
+  ordering by lane.
+
+## u-boot_v2015.10_axxia_1.64
+
+* Use the correct return code when an 'sbb' command fails.
+* Update system memory init to match the latest RTE changes.
+
+## u-boot_v2015.10_axxia_1.63
+
+* Update PEI coefficients correctly.  Changing vboost_en is not yet
+  supported in U-Boot.
+
+## u-boot_v2015.10_axxia_1.62
+
+* Update the PCIe link work around to support 6700.
+* Set the number of PCIe lanes on 6700 based on the parameter file.
+* Add the ability to trace PEI/PCIe setup.
+
 ## u-boot_v2015.10_axxia_1.61
 
 * Correct the mapping between clusters and QoS registers (6700).
