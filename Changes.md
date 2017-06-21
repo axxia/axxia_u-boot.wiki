@@ -1,5 +1,10 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.66
+
+* Support undocumented PEI configurations.
+* Update security settings to enable sRIO DMA.
+
 ## u-boot_v2015.10_axxia_1.65
 
 * Update PEI coefficient setting.  Match the parameter file's ordering
