@@ -1,5 +1,36 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.68
+
+* Update USB to use the original reset sequence instead of asserting
+  HCRST.  The HCRST reset breaks USB2 and USB3 in some cases.
+* Fixes for PEI configuration 5.
+
+## u-boot_v2015.10_axxia_1.67
+
+* Clean up tracing (NCR, PEI, and PCI).
+* Boots on XLF Emulation again.  Re-enabled emulation memory
+  initialization and skip PCI device tree updates.
+* PCI Updates.
+  * Add a work around for a hardware problem.  If the link is not
+    established at the requested number of lanes, reduce and try
+    again.  If there is no link at x1, fail.
+  * Update the LOS work around to work the the lane reduction work
+    around mentioned above.
+  * Add a new configuration for 5600, unsupported on the Axxia
+    development board, configuration 5.
+  * In configuration 2, 5600, set sw_port_1 to 0x2 instead of 0x4.
+  * Always set the number of phys to 4 for 5600 and 1 for 6700.
+  * Always set the link width speed change register to x1 and use the
+    link control register to set the desired width.
+* USB Updates and USB support for 5600 B* parts.
+  * Don't increase the RX DETECT time.
+  * Always wait for RTUNE ACK after reconfiguring the PHY.
+  * Use HCRST for soft resets in the driver and don't reset the PHY
+    seperately sinc HCRST resets the PHY.
+  * Move all changes to constant values to the early init code instead
+    of the driver.
+
 ## u-boot_v2015.10_axxia_1.66
 
 * Support undocumented PEI configurations.
