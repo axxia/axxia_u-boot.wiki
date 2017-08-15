@@ -1,5 +1,13 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.69
+
+* Add the ability to use the data path as a network interface on 6700.
+  This is the "netboot" feature, formerly know as "in band boot" or
+  "eioa boot".  An overview is available in Readme.md/Readme.pdf.
+* Indicate when the PCIe LOS work around fails, and reduce the timeout
+  length from 2 seconds to 1 second.
+
 ## u-boot_v2015.10_axxia_1.68
 
 * Update USB to use the original reset sequence instead of asserting
