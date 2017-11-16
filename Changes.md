@@ -1,5 +1,14 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.70
+
+* Update L3 line locking on 6700 to use the correct register accesses.
+* Display locked L3 lines. on 6700.
+* Support additional SPI flash devices.
+* Update DDR retention reset to not break the boot if CMEM is
+  initialized.
+* Support additional UARTs at compile time.
+
 ## u-boot_v2015.10_axxia_1.69
 
 * Add the ability to use the data path as a network interface on 6700.
