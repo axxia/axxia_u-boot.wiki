@@ -1,5 +1,10 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.71
+
+* Update the PCI LOS work around.  Make sure everything gets put back
+  to normal when the speed changes from Gen1 to Gen2/Gen3.
+
 ## u-boot_v2015.10_axxia_1.70
 
 * Update L3 line locking on 6700 to use the correct register accesses.
