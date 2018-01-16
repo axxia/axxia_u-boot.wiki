@@ -1,5 +1,15 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.73
+
+* Support DDR retention reset on 6700 B0.
+
+## u-boot_v2015.10_axxia_1.72
+
+* Enable cache protection for 5600.
+* Support the new B0 version of 6700.  Note that from this version on,
+  unfused A0 parts are not supported.
+
 ## u-boot_v2015.10_axxia_1.71
 
 * Update the PCI LOS work around.  Make sure everything gets put back
