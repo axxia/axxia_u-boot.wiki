@@ -1,5 +1,13 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.76
+
+* Update the console output for unfused part support.
+
+## u-boot_v2015.10_axxia_1.75
+
+* Support unfused 6700 parts.
+
 ## u-boot_v2015.10_axxia_1.74
 
 * Update netboot on 6700 to support gmacs 48...51.  Clean up
