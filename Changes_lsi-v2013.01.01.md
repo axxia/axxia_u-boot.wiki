@@ -1,5 +1,22 @@
 # Changes in the lsi-v2013.01.01 Branch
 
+## U-Boot 5.8.1.90 Changes
+
+* Update the changes for CVE-2017-5715 (Spectre/Meltdown)
+  * Set the 'enable invalidates of BTB' bit in the ACTLR
+  * Make the work around a compile time option.  To disable, comment
+    out '#define CVE_2017_5715' in include/configs/axxia-arm.h.
+
+## U-Boot 5.8.1.89 Changes
+
+* Add a patch for CVE-2017-5715 (Spectre/Meltdown).
+
+## U-Boot 5.8.1.88 Changes
+
+* Enable full L3 cache by default. For internal testing, L3 is
+  expected to be enabled. Disabling L3 by default was added in
+  5.8.1.73.
+
 ## U-Boot 5.8.1.87 Changes
 
 * Revert "Changes for ARM errata 833469 and 834769 (CCN-504)".
