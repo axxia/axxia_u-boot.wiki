@@ -1,5 +1,16 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.77
+
+* Don't clear BP bits on Cypress SPI NOR parts.
+* Fix a spelling error when displaying L3 cache line locking status.
+* Netboot updates.
+  * Add ability to change the MAC address for LSI_EIOA without saving
+    the environment.
+  * Use eth1addr exists, use it for LSI_EIOA.
+  * Reply to pings.
+  * Print error message if gmacport value is illegal.
+
 ## u-boot_v2015.10_axxia_1.76
 
 * Update the console output for unfused part support.
