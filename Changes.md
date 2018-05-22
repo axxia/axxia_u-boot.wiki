@@ -1,5 +1,9 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.78
+
+* Preserve the QE bit for Macronix serial flash parts.
+
 ## u-boot_v2015.10_axxia_1.77
 
 * Don't clear BP bits on Cypress SPI NOR parts.
