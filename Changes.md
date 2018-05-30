@@ -1,5 +1,19 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.80
+
+* Make the SCB and LSM blocks secure on 6700.
+
+## u-boot_v2015.10_axxia_1.79
+
+* Until this release, all transactions initiated by the cores were
+  forced to be from a secure master.  Now the are not.  After the SPL,
+  transactions from the core are non-secure (unless they are from the
+  secure monitor).  All blocks except the SCB and LSM will accept
+  transactions from non-secure masters.  To change other periperals
+  etc., see board/axxia/axm5600/secure.c for 5600 or
+  board/axxia/axc6700/secure.c for 6700.
+
 ## u-boot_v2015.10_axxia_1.78
 
 * Preserve the QE bit for Macronix serial flash parts.
