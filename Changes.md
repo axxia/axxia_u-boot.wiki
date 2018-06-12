@@ -1,5 +1,11 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.81
+
+* Fix an error introduced by the change in 1.78.  Some of the previous
+  code handling the QE bit wasn't removed.  This change removes that
+  old code.
+
 ## u-boot_v2015.10_axxia_1.80
 
 * Make the SCB and LSM blocks secure on 6700.
