@@ -1,5 +1,22 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.84
+
+* Add a #define to configure the AXI to change all transactions from
+  the ARM cores to "secure".
+* Fix a defect in calc_chip_vrun() for 6700.
+
+## u-boot_v2015.10_axxia_1.83
+
+* Add a #define to leave the CCN registers accessible to non-secure
+  masters.
+* Implement the function that reads the 6700 fuses and calculates the
+  voltage, calc_chip_vrun().
+
+## u-boot_v2015.10_axxia_1.82
+
+* Clean up Klocwork Error and Critical Warnings.
+
 ## u-boot_v2015.10_axxia_1.81
 
 * Fix an error introduced by the change in 1.78.  Some of the previous
