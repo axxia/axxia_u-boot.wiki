@@ -1,5 +1,10 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.85
+
+* Update the L3 lock code for 6700 to match the latest changes in the
+  RTE.  The main change is to allow addresses beyond 4G.
+
 ## u-boot_v2015.10_axxia_1.84
 
 * Add a #define to configure the AXI to change all transactions from
