@@ -1,5 +1,9 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.86
+
+* Support building with the latest GNU tools (binutils 2.31 and gcc 8).
+
 ## u-boot_v2015.10_axxia_1.85
 
 * Update the L3 lock code for 6700 to match the latest changes in the
