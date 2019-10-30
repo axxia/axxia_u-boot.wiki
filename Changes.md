@@ -1,5 +1,15 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.88
+
+* Update to the latest RTE memory initialization code.
+
+## u-boot_v2015.10_axxia_1.87
+
+* Update the QoS settings for 6700 B0.  Previous settings were only
+  correct for A*.
+* Set the DDR retention state in the device tree before booting Linux.
+
 ## u-boot_v2015.10_axxia_1.86
 
 * Support building with the latest GNU tools (binutils 2.31 and gcc 8).
