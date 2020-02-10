@@ -1,5 +1,14 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.90
+
+* Fix a boot error on 5600 caused by the addition of the
+  "self-refresh" mode on 6700.
+
+## u-boot_v2015.10_axxia_1.89
+
+* Add support for "self-refresh" mode (6700 only).
+
 ## u-boot_v2015.10_axxia_1.88
 
 * Update to the latest RTE memory initialization code.
