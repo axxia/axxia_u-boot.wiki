@@ -1,5 +1,20 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.93
+
+* Another correction to unplanned DDR retention.  Avoid corrupting
+  some areas of memory when ECC is enabled.
+
+## u-boot_v2015.10_axxia_1.92
+
+* Correction to unplanned DDR retention -- only fill memory during a
+  cold reset.
+
+## u-boot_v2015.10_axxia_1.91
+
+* First implementation of unplanned DDR retention.
+* Fix a minor logic error in inner cache protection control.
+
 ## u-boot_v2015.10_axxia_1.90
 
 * Fix a boot error on 5600 caused by the addition of the
