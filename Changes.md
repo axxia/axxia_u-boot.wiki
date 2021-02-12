@@ -1,5 +1,13 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.95
+
+* Update a comment in the DDR retention reset code.
+
+## u-boot_v2015.10_axxia_1.94
+
+* Include latest solution for unplanned DDR retention reset.
+
 ## u-boot_v2015.10_axxia_1.93
 
 * Another correction to unplanned DDR retention.  Avoid corrupting
