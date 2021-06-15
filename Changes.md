@@ -1,5 +1,10 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.96
+
+* Add a work-around for a possible SBB lockup.
+* Support building with gcc 10.
+
 ## u-boot_v2015.10_axxia_1.95
 
 * Update a comment in the DDR retention reset code.
