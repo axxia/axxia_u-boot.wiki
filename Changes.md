@@ -1,5 +1,15 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.98
+
+* Avoid warning during config with newer compilers.
+* Enable hush shell support for 6700.
+
+## u-boot_v2015.10_axxia_1.97
+
+* Improve speed of reading from USB files systems.
+* Enable hush shell support for 5600.
+
 ## u-boot_v2015.10_axxia_1.96
 
 * Add a work-around for a possible SBB lockup.

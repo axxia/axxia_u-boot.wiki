@@ -4,19 +4,19 @@
 
 # Contents
 
-* [[Readme for the lsi-v2010.03 Branch|Readme_lsi-v2010.03]]
+* [[Readme for the public repo, lsi-v2010.03|Readme_lsi-v2010.03]]
   ([[pdf|Readme_lsi-v2010.03.pdf]])
-* [[Changes for the lsi-v2010.03 Branch|Changes_lsi-v2010.03]]
+* [[Changes for the public repo, lsi-v2010.03|Changes_lsi-v2010.03]]
   ([[pdf|Changes_lsi-v2010.03.pdf]])
-* [[Readme for the lsi-v2013.01.01 Branch|Readme_lsi-v2013.01.01]]
-  ([[pdf|Readme_lsi-v2013.01.01.pdf]])
-* [[Changes for the lsi-v2013.01.01 Branch|Changes_lsi-v2013.01.01]]
-  ([[pdf|Changes_lsi-v2013.01.01.pdf]])
-* [[Readme for the axxia-v2014.10 Branch|Readme_axxia-v2014.10]]
+* [[Readme for the public repo, 5500/axxia-dev|Readme_5500]]
+  ([[pdf|Readme_5500.pdf]])
+* [[Changes for the public repo, 5500/axxia-dev|Changes_5500]]
+  ([[pdf|Changes_5500.pdf]])
+* [[Readme for the public repo, axxia-v2014.10|Readme_axxia-v2014.10]]
   ([[pdf|Readme_axxia-v2014.10.pdf]])
-* [[Changes for the axxia-v2014.10 Branch|Changes_axxia-v2014.10]]
+* [[Changes for the public repo, axxia-2014.10|Changes_axxia-v2014.10]]
   ([[pdf|Changes_axxia-v2014.10.pdf]])
-* [[Readme for the axxia-dev Branch|Readme]]
+* [[Readme for the public repo|Readme]]
   ([[pdf|Readme.pdf]])
-* [[Changes for the axxia-dev Branch|Changes]]
+* [[Changes for the public repo|Changes]]
   ([[pdf|Changes.pdf]])

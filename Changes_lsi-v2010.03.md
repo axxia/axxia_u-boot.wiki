@@ -1,5 +1,11 @@
 # Changes in the lsi-v2010.03 Branch
 
+## U-Boot 4.8.1.107 Changes
+
+* Updated the EHCI-HCD (USB) driver.
+  * Stop the controller before issuing a reset.
+  * Disable the error counter and let the driver handle failures.
+
 ## U-Boot 4.8.1.106 Changes
 
 * Enabled Dynamic ODT in the DDR Retention Case.

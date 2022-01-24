@@ -1,5 +1,28 @@
 # Changes in the lsi-v2013.01.01 Branch
 
+## U-Boot 5.8.1.95 Changes
+
+* Fixes for warnings from static code analysis.
+
+## U-Boot 5.8.1.94 Changes
+
+* Enable the hush shell.
+* Enhance USB access (fat and ext4).
+
+## U-Boot 5.8.1.93 Changes
+
+* Fixes for warnings from static code analysis.
+
+## U-Boot 5.8.1.92 Changes
+
+* Support building with newer GNU tools.
+* Encure CVE-2017-5715 covers all cores.
+
+## U-Boot 5.8.1.91 Changes
+
+* Allow the use of the latest GNU tools.
+* Fix issues reported by Klocwork.
+
 ## U-Boot 5.8.1.90 Changes
 
 * Update the changes for CVE-2017-5715 (Spectre/Meltdown)

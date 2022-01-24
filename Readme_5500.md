@@ -1,6 +1,6 @@
 # Overview
 
-LSI Axxia Systems use a 3 stage boot process to initialize the system
+Axxia Systems use a 3 stage boot process to initialize the system
 and allow an operating system to be loaded.
 
 1. The first stage is part of the asic and loads the Secondary Program
@@ -25,26 +25,26 @@ The cross compilation tools, mentioned above, should be in the PATH
 and CROSS_COMPILE should contain the proper prefix.  SYSROOT should
 point to the tools sysroot for arm.  ARCH should be set to arm.
 
-## A Clone of the LSI U-Boot Repository
+## A Clone of the Axxia U-Boot Repository
 
-To get a local copy of the LSI U-Boot source tree, do the following.
+To get a local copy of the Axxia U-Boot source tree, do the following.
 
 ```text
 $ git clone https://github.com/axxia/axxia_u-boot.git
 $ cd axxia_u-boot
-$ git checkout --track -b lsi-v2013.01.01 origin/lsi-v2013.01.01
+$ git checkout --track -b 5500/axxia-dev origin/5500/axxia-dev
 ```
 
 When updates or available,
 
 ```text
-$ git checkout lsi-v2013.01.01
+$ git checkout 5500/axxia-dev
 $ git pull
 ```
 
 ### Specific Releases [Optional]
 
-If you want a previously released version of LSI U-Boot, based on a
+If you want a previously released version of U-Boot for Axxia 5500, based on a
 commit or a tag, do the following.
 
 #### Determine the Tag Name or Commit Number
@@ -52,7 +52,7 @@ commit or a tag, do the following.
 To list the available tags,
 
 ```text
-$ git tag | grep lsi
+$ git tag | grep axxia
 ```
 
 To list commits.
@@ -66,7 +66,7 @@ git log
 To create a branch based on a tag or commit, do the following.
 
 ```text
-$ git checkout lsi-v2013.01.01
+$ git checkout 5500/axxia-dev
 $ git branch <name of the new branch> <tag name OR commit number>
 $ git checkout <name of the new branch>
 ```
@@ -163,17 +163,17 @@ update the SPL and U-Boot as described above.
 
 # Booting a Linux Image
 
-Creating a Linux image is described in the lsi\_axxia\_yocto\_public
-wiki, "Non-Yocto Build Instructions"
-[https://github.com/axxia/lsi_axxia_yocto_public/wiki/NonYoctoBuildInstructions].
+Creating a Linux image is described in the Axxia Linux wikis, For
+Linux 4.1, see https://github.com/axxia/axxia_yocto_linux_4.1/wiki.
+For Linux 4.19, see (TODO: Add the Linux 4.19 Public Repo's Wiki).
 
-linux.fit from the above will have to be placed in memory at the load
+multi.fit from the above will have to be placed in memory at the load
 address.  In this case, 0x04000000.  This can be accomplished using
 the network, a copy from serial flash, etc.  It is possible to use the
 data path instead of the FEMAC as a network interface.  This is
 described below in "Using EIOA as a Network Interface".
 
-Once linux.fit is in memory, "bootm 4000000" will start Linux.
+Once multi.fit is in memory, "bootm 4000000" will start Linux.
 
 # Appendices
 
@@ -217,7 +217,7 @@ that value once the environment is available.
 
 ### A Sample U-Boot Environment
 
-Following is an example U-Boot environment that is used by LSI to
+Following is an example U-Boot environment that is used by Intel to
 verify U-Boot releases.
 
 ```text
