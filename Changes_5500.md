@@ -1,5 +1,9 @@
 # Changes in the lsi-v2013.01.01 Branch
 
+## U-Boot 5.8.1.96 Changes
+
+* Support GCC 12.
+
 ## U-Boot 5.8.1.95 Changes
 
 * Fixes for warnings from static code analysis.

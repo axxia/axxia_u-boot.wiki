@@ -295,3 +295,7 @@ copper
 ```text
 Value of phy address when phymedia is copper.
 ```
+
+## sRIO
+
+The most recent version of U-Boot that supports sRIO is axxia\_1.88\_atf\_1.42.

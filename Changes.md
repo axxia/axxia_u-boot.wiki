@@ -1,5 +1,9 @@
 # Changes in the axxia-dev Branch
 
+## u-boot_v2015.10_axxia_1.99
+
+* Support GCC 12.
+
 ## u-boot_v2015.10_axxia_1.98
 
 * Avoid warning during config with newer compilers.
